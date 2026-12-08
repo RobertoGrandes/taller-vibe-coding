@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taller de Vibe Coding</title>
-<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable y un gimnasio de más de 20 ejercicios. Creado por Roberto Grandes, de JA Ecuador. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
+<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable un gimnasio de más de 20 ejercicios, constructor de prompts, preguntas frecuentes, glosario y un código QR para seguirlo en el celular. Creado por Roberto Grandes, de JA Ecuador. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,8 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background
     <li><a href="#futuro" data-part="p7" style="--pc:#e879f9"><span class="tn-n">7</span><span class="tn-t"><span class="es">Más allá del chat</span><span class="en">Beyond the chat</span></span></a></li>
     <li><a href="#responsable" data-part="p8" style="--pc:#facc15"><span class="tn-n">8</span><span class="tn-t"><span class="es">IA responsable</span><span class="en">Responsible AI</span></span></a></li>
     <li><a href="#gimnasio" data-part="p9" style="--pc:#f87171"><span class="tn-n">9</span><span class="tn-t"><span class="es">Gimnasio</span><span class="en">AI gym</span></span></a></li>
-    <li><a href="#preguntas" data-part="p10" style="--pc:#5cc8ff"><span class="tn-n">10</span><span class="tn-t"><span class="es">Preguntas + kit</span><span class="en">Q&amp;A + kit</span></span></a></li>
+    <li><a href="#preguntas" data-part="p10" style="--pc:#5cc8ff"><span class="tn-n">10</span><span class="tn-t"><span class="es">Preguntas</span><span class="en">Q&amp;A</span></span></a></li>
+    <li><a href="#glosario" data-part="p11" style="--pc:#38bdf8"><span class="tn-n">11</span><span class="tn-t"><span class="es">Glosario + kit</span><span class="en">Glossary + kit</span></span></a></li>
   </ul>
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
@@ -116,6 +117,13 @@ ul.bullets li strong{color:var(--text)}
 .goals li{font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--pc) 16%,rgba(10,12,18,.6));border:1px solid color-mix(in srgb,var(--pc) 45%,transparent)}
 .goals li::before{content:'◎ ';color:var(--pc)}
 .new-tag{display:inline-block;font-size:11px;font-weight:800;color:#0f1117;background:var(--pc);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.qr-card{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;color:#0f1117!important;border-radius:18px;padding:14px 14px 12px;text-decoration:none;box-shadow:0 12px 40px rgba(0,0,0,.45);width:210px;text-align:center}
+.qr-card .qr-svg{width:180px;height:180px}
+.qr-card b{font-size:14px;line-height:1.25}
+.qr-card small{font-size:11px;color:#475569}
+body.pres .qr-card{width:clamp(210px,16vw,300px)}body.pres .qr-card .qr-svg{width:clamp(180px,14vw,270px);height:clamp(180px,14vw,270px)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.qr-card{flex-direction:row;width:auto;max-width:360px;text-align:left}.qr-card .qr-svg{width:96px;height:96px}}
 @media(max-width:600px){.hero-inner{padding:28px 22px}.bgart svg{width:100%;opacity:.25}}
 </style>
 <section class="slide slide-hero" id="portada" data-part="p1" style="--pc:#5cc8ff">
@@ -125,7 +133,7 @@ ul.bullets li strong{color:var(--text)}
       <path d="M210 190h60" stroke="#f472b6"/><path d="M180 220h130" stroke="#e879f9"/><path d="M150 250h80" stroke="#facc15"/><path d="M150 280h190" stroke="#fb923c"/>
       <path d="M180 310h110" stroke="#22c55e"/><path d="M150 340h70" stroke="#f0a832"/>
     </g></svg></div>
-  <div class="hero-inner">
+  <div class="hero-inner"><div class="hero-grid"><div class="hero-text">
     <div class="hero-kicker"><span class="es">Taller práctico · Aprende a crear con IA</span><span class="en">Hands-on workshop · Learn to build with AI</span></div>
     <h1 class="es"><span>Sin código,</span><span class="t2">sin suscripciones,</span><span class="t3">sin problema</span></h1>
     <h1 class="en"><span>No code,</span><span class="t2">no subscriptions,</span><span class="t3">no problem</span></h1>
@@ -136,7 +144,7 @@ ul.bullets li strong{color:var(--text)}
       <li><small><span class="es">Formato</span><span class="en">Format</span></small><span class="es">Manos a la obra</span><span class="en">Hands-on</span></li>
       <li><small><span class="es">Trae</span><span class="en">Bring</span></small><span class="es">Tu laptop y buena vibra</span><span class="en">Your laptop and good vibes</span></li>
     </ul>
-  </div>
+  </div><a class="qr-card" href="https://taller-vibe-coding-psi.vercel.app/" target="_blank" rel="noopener"><svg class="qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR: taller-vibe-coding-psi.vercel.app"><rect width="33" height="33" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM26,10h1v1h-1zM29,10h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM12,12h1v1h-1zM16,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM24,15h1v1h-1zM27,15h1v1h-1zM30,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM12,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM22,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM15,29h1v1h-1zM17,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM25,29h1v1h-1zM29,29h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1z" fill="#0f1117"/></svg><b><span class="es">Escanea y síguelo en tu celular</span><span class="en">Scan to follow on your phone</span></b><small>taller-vibe-coding-psi.vercel.app</small></a></div></div>
 </section>
 
 <section class="slide" id="que-es" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">Definición</span><span class="en">Definition</span></div>
@@ -214,6 +222,48 @@ ul.bullets li strong{color:var(--text)}
 <div class="prompt-block"><div class="prompt-head"><span class="prompt-title"><span class="es">Las seis piezas juntas</span><span class="en">All six pieces together</span></span><button class="copy-btn" type="button"></button></div><pre class="es"><span class="hl-r">Actúa como asesor de pequeños negocios.</span> <span class="hl-c">Tengo una cafetería en Quito y casi no vendo por las tardes.</span> <span class="hl-t">Dame 5 ideas de promociones para la tarde</span> <span class="hl-f">en una tabla con idea, costo aproximado y cómo medir si funcionó.</span> <span class="hl-e">Algo como «2x1 en café de 3 a 5 pm» está bien; «haz publicidad» es demasiado general.</span> <span class="hl-l">Nada que requiera contratar personal. Si necesitas más datos, pregúntame primero.</span></pre><pre class="en"><span class="hl-r">Act as a small-business advisor.</span> <span class="hl-c">I run a café in Quito and afternoons are nearly empty.</span> <span class="hl-t">Give me 5 afternoon promotion ideas</span> <span class="hl-f">in a table with the idea, rough cost, and how to measure if it worked.</span> <span class="hl-e">Something like "2-for-1 coffee from 3 to 5 pm" is good; "advertise more" is too vague.</span> <span class="hl-l">Nothing that requires hiring staff. If you need more details, ask me first.</span></pre></div>
 </section>
 
+<style>
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.bfield{display:block;margin-bottom:10px}
+.bfield>span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ac);margin-bottom:5px}
+.bfield>span i{font-style:normal;font-size:11px;color:var(--muted);font-weight:600}
+.bfield textarea{width:100%;font:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1.5px solid var(--border);border-left:4px solid var(--ac);border-radius:10px;padding:9px 12px;resize:vertical;min-height:44px}
+.bfield textarea:focus{outline:none;border-color:var(--ac)}
+.meter{display:flex;gap:6px;margin:4px 0 10px}
+.meter i{flex:1;height:8px;border-radius:6px;background:var(--surface2);transition:background .25s}
+.meter i.on{background:var(--mc)}
+.bscore{font-size:15px;font-weight:800;margin-bottom:6px}
+.btip{font-size:14px;color:var(--muted);min-height:2.6em;line-height:1.5}
+.bout pre{min-height:180px}
+.bout pre:empty::before{content:attr(data-empty);color:var(--muted);font-style:italic}
+.bbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sbtn{font-family:inherit;font-size:13px;font-weight:700;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 14px;cursor:pointer;min-height:40px}
+.sbtn:hover{border-color:var(--pc)}
+@media(max-width:860px){.builder{grid-template-columns:1fr}}
+</style>
+<section class="slide" id="constructor" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">Interactivo</span><span class="en">Interactive</span></div>
+<h2 class="es">Constructor de prompts</h2><h2 class="en">Prompt builder</h2>
+<p class="rd es">Llena las piezas y mira cómo se arma tu prompt en vivo. El medidor te dice cuántas piezas tienes; luego cópialo y pruébalo en tu chatbot.</p>
+<p class="rd en">Fill in the pieces and watch your prompt come together live. The meter shows how many pieces you have; then copy it and try it in your chatbot.</p>
+<div class="builder" id="builder">
+  <div>
+    <label class="bfield" style="--ac:#5cc8ff"><span>1 · <b class="es">Rol</b><b class="en">Role</b></span><textarea rows="1" data-k="r" data-ph-es="Actúa como profesor de biología de colegio…" data-ph-en="Act as a high school biology teacher…"></textarea></label>
+    <label class="bfield" style="--ac:#a3e635"><span>2 · <b class="es">Contexto</b><b class="en">Context</b></span><textarea rows="2" data-k="c" data-ph-es="Mis estudiantes tienen 15 años y les cuesta entender la fotosíntesis…" data-ph-en="My students are 15 and struggle to understand photosynthesis…"></textarea></label>
+    <label class="bfield" style="--ac:#f0a832"><span>3 · <b class="es">Tarea</b><b class="en">Task</b></span><textarea rows="2" data-k="t" data-ph-es="Crea un juego de 10 preguntas para repasarla…" data-ph-en="Build a 10-question game to review it…"></textarea></label>
+    <label class="bfield" style="--ac:#f472b6"><span>4 · <b class="es">Formato</b><b class="en">Format</b></span><textarea rows="1" data-k="f" data-ph-es="En un solo archivo HTML, que funcione en celular…" data-ph-en="As a single HTML file that works on phones…"></textarea></label>
+    <label class="bfield" style="--ac:#e879f9"><span>5 · <b class="es">Ejemplos</b><b class="en">Examples</b></span><textarea rows="1" data-k="e" data-ph-es="Una buena pregunta sería: «¿Qué gas libera la planta?»…" data-ph-en="A good question would be: 'What gas does the plant release?'…"></textarea></label>
+    <label class="bfield" style="--ac:#fb923c"><span>6 · <b class="es">Límites</b><b class="en">Limits</b></span><textarea rows="1" data-k="l" data-ph-es="Nada de términos que no hayamos visto. Si falta algo, pregúntame…" data-ph-en="No terms we haven't covered. If anything's missing, ask me…"></textarea></label>
+  </div>
+  <div class="bout">
+    <div class="bscore" id="bScore"></div>
+    <div class="meter" id="bMeter"><i style="--mc:#5cc8ff"></i><i style="--mc:#a3e635"></i><i style="--mc:#f0a832"></i><i style="--mc:#f472b6"></i><i style="--mc:#e879f9"></i><i style="--mc:#fb923c"></i></div>
+    <div class="btip" id="bTip"></div>
+    <div class="prompt-block" style="margin-top:8px"><div class="prompt-head"><span class="prompt-title"><span class="es">Tu prompt</span><span class="en">Your prompt</span></span><button class="copy-btn" type="button"></button></div><pre id="bOut"></pre></div>
+    <div class="bbtns"><button class="sbtn" type="button" id="bExample"><span class="es">Llenar con un ejemplo</span><span class="en">Fill with an example</span></button><button class="sbtn" type="button" id="bClear"><span class="es">Borrar todo</span><span class="en">Clear all</span></button></div>
+  </div>
+</div>
+</section>
+
 <section class="slide" id="arregla" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">Ejercicio · 4 min</span><span class="en">Exercise · 4 min</span></div>
 <h2 class="es">Arregla el prompt</h2><h2 class="en">Fix the prompt</h2>
 <p class="lead es">Reescribe cada prompt con las seis piezas. Luego abre la versión mejorada y compara.</p>
@@ -283,6 +333,27 @@ ul.bullets li strong{color:var(--text)}
 </section>
 
 <style>
+.selfcheck{max-width:780px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px}
+.sc-scale{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.sc-scale button{flex:1;min-width:64px;font-family:inherit;font-size:26px;padding:12px 6px 10px;border-radius:14px;border:2px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sc-scale button small{font-size:12px;font-weight:700;color:var(--muted)}
+.sc-scale button[aria-pressed=true]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 18%,var(--surface2))}
+.sc-msg{font-size:16px;color:var(--muted);min-height:1.6em}
+.sc-msg b{color:var(--text)}
+</style>
+<section class="slide" id="autoeval-inicio" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">Punto de partida</span><span class="en">Starting point</span></div>
+<h2 class="es">Antes de empezar</h2><h2 class="en">Before we start</h2>
+<div class="selfcheck" data-sc="inicio">
+<p class="lead es" style="margin:0">¿Qué tan seguro te sientes creando cosas útiles con IA?</p>
+<p class="lead en" style="margin:0">How confident do you feel building useful things with AI?</p>
+<div class="sc-scale"></div>
+<div class="sc-msg" aria-live="polite"></div>
+</div>
+<p class="rd es" style="margin-top:14px">Tu respuesta se guarda solo en este navegador. Al final volveremos a preguntarte para ver cuánto avanzaste.</p>
+<p class="rd en" style="margin-top:14px">Your answer is saved only in this browser. We'll ask again at the end to see how far you've come.</p>
+</section>
+
+<style>
 .agenda{display:grid;gap:8px;max-width:1000px}
 .ag{display:grid;grid-template-columns:34px 60px minmax(200px,1.1fr) 2fr;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--pc);border-radius:10px;padding:12px 16px;text-decoration:none;transition:border-color .15s,transform .15s}
 .ag:hover{border-color:var(--pc);transform:translateX(3px)}
@@ -310,7 +381,8 @@ ul.bullets li strong{color:var(--text)}
   <a class="ag" href="#futuro" style="--pc:#e879f9"><span class="ag-n">7</span><span class="ag-t">1:50</span><b><span class="es">Más allá del chat</span><span class="en">Beyond the chat</span></b><span class="ag-d"><span class="es">Proyectos, skills, conectores, agentes y automatizaciones</span><span class="en">Projects, skills, connectors, agents, and automations</span></span></a>
   <a class="ag" href="#responsable" style="--pc:#facc15"><span class="ag-n">8</span><span class="ag-t">2:10</span><b><span class="es">IA responsable</span><span class="en">Responsible AI</span></b><span class="ag-d"><span class="es">Privacidad, verificación, deepfakes y límites para agentes</span><span class="en">Privacy, verification, deepfakes, and limits for agents</span></span></a>
   <a class="ag" href="#gimnasio" style="--pc:#f87171"><span class="ag-n">9</span><span class="ag-t">2:20</span><b><span class="es">Gimnasio de IA</span><span class="en">AI gym</span></b><span class="ag-d"><span class="es">24 ejercicios por nivel y un reto final en parejas</span><span class="en">24 exercises by level and a final challenge in pairs</span></span></a>
-  <a class="ag" href="#preguntas" style="--pc:#5cc8ff"><span class="ag-n">10</span><span class="ag-t">2:50</span><b><span class="es">Preguntas + kit para llevar</span><span class="en">Q&amp;A + take-home kit</span></b><span class="ag-d"><span class="es">Dudas, mostrar lo que hiciste y cómo seguir aprendiendo</span><span class="en">Questions, show &amp; tell, and how to keep learning</span></span></a>
+  <a class="ag" href="#preguntas" style="--pc:#5cc8ff"><span class="ag-n">10</span><span class="ag-t">2:50</span><b><span class="es">Preguntas</span><span class="en">Q&amp;A</span></b><span class="ag-d"><span class="es">Preguntas frecuentes, preguntas del público y muestra de lo que hiciste</span><span class="en">FAQ, audience questions, and show &amp; tell</span></span></a>
+  <a class="ag" href="#glosario" style="--pc:#38bdf8"><span class="ag-n">11</span><span class="ag-t">3:00</span><b><span class="es">Glosario y kit para llevar</span><span class="en">Glossary and take-home kit</span></b><span class="ag-d"><span class="es">Términos clave, autoevaluación final y cómo seguir aprendiendo</span><span class="en">Key terms, final self-check, and how to keep learning</span></span></a>
 </div></section>
 
 <section class="slide" id="hoy" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">Lo que vamos a crear</span><span class="en">What we'll make</span></div>
@@ -1077,14 +1149,43 @@ ______________</pre></div></section>
 <p class="rd es">Cada escalón le da a la IA más contexto o más capacidad de actuar. Subir no siempre es mejor: cuanto más arriba, más útil puede ser, y más supervisión necesita.</p>
 <p class="rd en">Each step gives the AI more context or more ability to act. Higher isn't always better: the further up, the more useful it can be, and the more oversight it needs.</p>
 <div class="ladder">
-  <div class="rung" style="--i:0;--rc:#5cc8ff"><span class="ico">💬</span><b>Chat</b><small class="es">Una conversación. Empieza de cero cada vez.</small><small class="en">One conversation. Starts from scratch each time.</small><em class="es">Lo que hicimos hoy</em><em class="en">What we did today</em></div>
-  <div class="rung" style="--i:1;--rc:#7c6ef7"><span class="ico">📁</span><b><span class="es">Proyecto</span><span class="en">Project</span></b><small class="es">Instrucciones y archivos fijos que la IA ve en cada chat.</small><small class="en">Standing instructions and files the AI sees in every chat.</small><em class="es">Recuerda tu contexto</em><em class="en">Remembers your context</em></div>
-  <div class="rung" style="--i:2;--rc:#e879f9"><span class="ico">🧰</span><b>Skill</b><small class="es">Un procedimiento empaquetado que la IA carga cuando lo necesita.</small><small class="en">A packaged procedure the AI loads when it needs it.</small><em class="es">Sigue tu método</em><em class="en">Follows your method</em></div>
-  <div class="rung" style="--i:3;--rc:#f472b6"><span class="ico">🔌</span><b><span class="es">Conector</span><span class="en">Connector</span></b><small class="es">Acceso a tus herramientas: Drive, correo, calendario, LMS.</small><small class="en">Access to your tools: Drive, email, calendar, LMS.</small><em class="es">Ve tus datos</em><em class="en">Sees your data</em></div>
-  <div class="rung" style="--i:4;--rc:#fb923c"><span class="ico">🤖</span><b><span class="es">Agente</span><span class="en">Agent</span></b><small class="es">Planifica y ejecuta tareas de varios pasos usando todo lo anterior.</small><small class="en">Plans and carries out multi-step tasks using all of the above.</small><em class="es">Actúa por ti</em><em class="en">Acts for you</em></div>
+  <button type="button" class="rung" style="--i:0;--rc:#5cc8ff"><span class="ico">💬</span><b>Chat</b><small class="es">Una conversación. Empieza de cero cada vez.</small><small class="en">One conversation. Starts from scratch each time.</small><em class="es">Lo que hicimos hoy</em><em class="en">What we did today</em></button>
+  <button type="button" class="rung" style="--i:1;--rc:#7c6ef7"><span class="ico">📁</span><b><span class="es">Proyecto</span><span class="en">Project</span></b><small class="es">Instrucciones y archivos fijos que la IA ve en cada chat.</small><small class="en">Standing instructions and files the AI sees in every chat.</small><em class="es">Recuerda tu contexto</em><em class="en">Remembers your context</em></button>
+  <button type="button" class="rung" style="--i:2;--rc:#e879f9"><span class="ico">🧰</span><b>Skill</b><small class="es">Un procedimiento empaquetado que la IA carga cuando lo necesita.</small><small class="en">A packaged procedure the AI loads when it needs it.</small><em class="es">Sigue tu método</em><em class="en">Follows your method</em></button>
+  <button type="button" class="rung" style="--i:3;--rc:#f472b6"><span class="ico">🔌</span><b><span class="es">Conector</span><span class="en">Connector</span></b><small class="es">Acceso a tus herramientas: Drive, correo, calendario, LMS.</small><small class="en">Access to your tools: Drive, email, calendar, LMS.</small><em class="es">Ve tus datos</em><em class="en">Sees your data</em></button>
+  <button type="button" class="rung" style="--i:4;--rc:#fb923c"><span class="ico">🤖</span><b><span class="es">Agente</span><span class="en">Agent</span></b><small class="es">Planifica y ejecuta tareas de varios pasos usando todo lo anterior.</small><small class="en">Plans and carries out multi-step tasks using all of the above.</small><em class="es">Actúa por ti</em><em class="en">Acts for you</em></button>
 </div>
 <div class="axis-line"></div>
 <div class="axis"><span class="es">Menos autonomía · menos riesgo</span><span class="en">Less autonomy · less risk</span><span class="es">Más autonomía · más supervisión</span><span class="en">More autonomy · more oversight</span></div>
+<div class="rung-detail" id="rungDetail"></div>
+<p class="hint"><span class="es">Haz clic en cada escalón para ver cuándo usarlo.</span><span class="en">Click each step to see when to use it.</span></p>
+</section>
+
+<style>
+.rung{cursor:pointer;transition:transform .15s,border-color .15s;font:inherit;text-align:left;color:inherit}
+.rung:hover{transform:translateY(-3px)}
+.rung[aria-pressed=true]{border-color:var(--rc);box-shadow:0 0 0 2px color-mix(in srgb,var(--rc) 45%,transparent)}
+.rung-detail{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--rc,var(--pc));border-radius:0 14px 14px 0;padding:18px 22px;margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rung-detail h4{font-size:12px;font-weight:800;color:var(--rc,var(--pc));margin-bottom:4px}
+.rung-detail p{font-size:14px!important;margin:0!important;color:var(--text)!important;line-height:1.5!important}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+@media(max-width:760px){.rung-detail{grid-template-columns:1fr}}
+.need-q{display:grid;gap:8px;max-width:780px;margin:8px 0 16px}
+.need-row{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:16px}
+.tog{flex-shrink:0;display:flex;background:var(--surface2);border-radius:999px;padding:3px}
+.tog button{font-family:inherit;font-size:13px;font-weight:800;border:0;background:none;color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer;min-width:52px}
+.tog button[aria-pressed=true]{background:var(--pc);color:#0f1117}
+.need-out{max-width:780px;display:flex;gap:18px;align-items:center;background:color-mix(in srgb,var(--pc) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 45%,var(--border));border-radius:16px;padding:18px 22px}
+.need-out .big{font-size:44px}
+.need-out b{display:block;font-size:22px;margin-bottom:4px}
+.need-out span{font-size:15px;color:var(--muted);line-height:1.5}
+</style>
+<section class="slide" id="que-necesito" data-part="p7" style="--pc:#e879f9"><div class="slide-num"><span class="pn"><span class="es">Parte 7</span><span class="en">Part 7</span></span><span class="es">Interactivo</span><span class="en">Interactive</span></div>
+<h2 class="es">¿Qué escalón necesito?</h2><h2 class="en">Which step do I need?</h2>
+<p class="rd es">Piensa en una tarea real tuya y responde. La recomendación cambia en vivo.</p>
+<p class="rd en">Think of a real task of yours and answer. The recommendation updates live.</p>
+<div class="need-q" id="needQ"></div>
+<div class="need-out" id="needOut" aria-live="polite"></div>
 </section>
 
 <section class="slide" id="enc-futuro" data-part="p7" style="--pc:#e879f9"><div class="slide-num"><span class="pn"><span class="es">Parte 7</span><span class="en">Part 7</span></span><span class="es">Rompehielos</span><span class="en">Icebreaker</span></div><div class="handup"><span class="hand">✋</span> <span class="es">Manos arriba</span><span class="en">Hands up</span></div>
@@ -1396,6 +1497,15 @@ Deliver: the HTML files and a table of what you did, what you couldn't do, and w
 .ex-more{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--pc)}
 .ex[open] .ex-more{display:none}
 .ex .prompt-block{margin:12px 0 8px}
+.gym-prog{max-width:1000px;margin:6px 0 4px}
+.gp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:15px}
+.gp-bar{height:10px;border-radius:8px;background:var(--surface2);overflow:hidden}
+.gp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pc),#facc15);transition:width .4s}
+.ex-done{margin-left:auto;font-family:inherit;font-size:12px;font-weight:800;border:1px solid var(--border);background:var(--surface2);color:var(--muted);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:30px}
+.ex-done[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#0f1117}
+.ex.is-done{border-color:rgba(34,197,94,.55)}
+.spark{position:fixed;z-index:9999;pointer-events:none;font-size:20px;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
 .ex-reto{font-size:14px;color:var(--text);background:color-mix(in srgb,var(--pc) 10%,transparent);border-radius:10px;padding:10px 12px;line-height:1.5}
 .ex-reto b{color:var(--pc)}
 body.pres .ex-grid{max-height:62vh;overflow:auto;padding-right:6px}
@@ -1453,7 +1563,89 @@ body.pres .ex-grid{max-height:62vh;overflow:auto;padding-right:6px}
   <h2 class="opener-title es">¿Preguntas? ¿Quién quiere mostrar algo?</h2><h2 class="opener-title en">Questions? Who wants to show something?</h2>
   <p class="hero-sub keep es">Muéstranos lo que hiciste. Sin presión.</p><p class="hero-sub keep en">Show us what you made. No pressure.</p></div></section>
 
-<section class="slide" id="kit" data-part="p10" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 10</span><span class="en">Part 10</span></span><span class="es">Kit para llevar</span><span class="en">Take-home kit</span></div>
+<style>
+.searchbox{display:block;max-width:780px;margin:6px 0 12px}
+.searchbox input{width:100%;font:inherit;font-size:17px;color:var(--text);background:var(--surface);border:2px solid color-mix(in srgb,var(--pc) 40%,var(--border));border-radius:12px;padding:12px 16px}
+.searchbox input:focus{outline:none;border-color:var(--pc)}
+.faq{max-width:860px;display:grid;gap:8px}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0 18px}
+.faq details[open]{border-color:color-mix(in srgb,var(--pc) 50%,var(--border))}
+.faq summary{cursor:pointer;list-style:none;font-size:16px;font-weight:700;padding:14px 0;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--pc);font-weight:900;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:'−'}
+.faq .ans{font-size:15px;color:var(--muted);line-height:1.65;padding:0 0 16px}
+.faq-cat{display:inline-block;font-size:11px;font-weight:800;color:var(--pc);margin-right:8px}
+.empty{color:var(--muted);font-size:15px;padding:10px 0}
+.lot-form{display:flex;gap:8px;max-width:860px;margin:8px 0 14px;flex-wrap:wrap}
+.lot-form input{flex:1;min-width:220px;font:inherit;font-size:16px;color:var(--text);background:var(--surface);border:2px solid color-mix(in srgb,var(--pc) 40%,var(--border));border-radius:12px;padding:12px 16px}
+.lot-form button{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:12px 20px;background:var(--pc);color:#0f1117;cursor:pointer;min-height:48px}
+.lot{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;max-width:1000px}
+.note{background:#fef3c7;color:#1f2937;border-radius:4px 14px 14px 14px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px;transform:rotate(var(--rot));font-size:16px;line-height:1.4}
+.note.done{background:#bbf7d0;opacity:.7}
+.note.done p{text-decoration:line-through}
+.note p{margin:0!important;color:#1f2937!important;font-size:16px!important;font-weight:600}
+.note-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.note-act button{font-family:inherit;font-size:13px;font-weight:800;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.6);color:#1f2937;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:34px}
+.note-act .votes{margin-right:auto;font-weight:900;white-space:nowrap}.note-act button{white-space:nowrap}
+.glos-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.glos-tools .searchbox{flex:1;min-width:240px;margin:0}
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.term{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.term b{display:block;font-size:17px;color:var(--text);margin-bottom:2px}
+.term .tcat{display:block;font-size:11px;font-weight:800;color:var(--pc);margin-bottom:8px}
+.term p{font-size:14px!important;margin:0!important;line-height:1.55!important}
+.term .tex{display:block;font-size:13px;color:#c9cee6;margin-top:8px;font-style:italic}
+.flash{max-width:720px;margin:0 auto 18px;background:color-mix(in srgb,var(--pc) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 45%,var(--border));border-radius:18px;padding:22px 24px;text-align:center}
+.flash .fdef{font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.4;min-height:3em}
+.flash .fterm{font-size:28px;font-weight:900;color:var(--pc);min-height:1.3em;margin:10px 0}
+.flash .bbtns{justify-content:center}
+.qr-share{display:flex;gap:20px;align-items:center;max-width:780px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 22px;margin-top:24px}
+.qr-share .qr-svg{width:130px;height:130px;flex-shrink:0;border-radius:10px}
+.qr-share b{display:block;font-size:18px;margin-bottom:4px}
+.qr-share span{color:var(--muted);font-size:14px}
+</style>
+<section class="slide" id="faq" data-part="p10" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 10</span><span class="en">Part 10</span></span><span class="es">Preguntas frecuentes</span><span class="en">FAQ</span></div>
+<h2 class="es">Preguntas frecuentes</h2><h2 class="en">Frequently asked questions</h2>
+<label class="searchbox"><input id="faqSearch" type="search" autocomplete="off" data-ph-es="Busca una pregunta: privacidad, gratis, celular…" data-ph-en="Search a question: privacy, free, phone…"></label>
+<div class="faq" id="faqList"></div>
+</section>
+
+<section class="slide" id="estacionamiento" data-part="p10" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 10</span><span class="en">Part 10</span></span><span class="es">Preguntas del público</span><span class="en">Audience questions</span></div>
+<h2 class="es">Estacionamiento de preguntas</h2><h2 class="en">Question parking lot</h2>
+<p class="rd es">Anota aquí las preguntas que surjan durante el taller. Vota las más pedidas y márcalas cuando estén respondidas. Se guardan solo en este navegador.</p>
+<p class="rd en">Jot down questions that come up during the workshop. Vote on the most requested and mark them when answered. They're saved only in this browser.</p>
+<form class="lot-form" id="lotForm"><input id="lotInput" type="text" maxlength="200" autocomplete="off" data-ph-es="Escribe una pregunta…" data-ph-en="Type a question…"><button type="submit"><span class="es">Agregar</span><span class="en">Add</span></button></form>
+<div class="lot" id="lot"></div>
+</section>
+
+<section class="slide" id="glosario" data-part="p11" style="--pc:#38bdf8"><div class="slide-num"><span class="pn"><span class="es">Parte 11</span><span class="en">Part 11</span></span><span class="es">Glosario</span><span class="en">Glossary</span></div>
+<h2 class="es">Glosario de IA</h2><h2 class="en">AI glossary</h2>
+<div class="flash" id="flash">
+  <div class="fdef" id="fDef"></div>
+  <div class="fterm" id="fTerm"></div>
+  <div class="bbtns"><button class="sbtn" type="button" id="fShow"><span class="es">Mostrar término</span><span class="en">Show term</span></button><button class="sbtn" type="button" id="fNext"><span class="es">Otra tarjeta</span><span class="en">Another card</span></button></div>
+</div>
+<div class="glos-tools"><label class="searchbox"><input id="glosSearch" type="search" autocomplete="off" data-ph-es="Busca un término: token, agente, MCP…" data-ph-en="Search a term: token, agent, MCP…"></label></div>
+<div class="filters" id="glosCats"></div>
+<div class="ex-count" id="glosCount"></div>
+<div class="glos" id="glosList"></div>
+</section>
+
+
+<section class="slide" id="autoeval-fin" data-part="p11" style="--pc:#38bdf8"><div class="slide-num"><span class="pn"><span class="es">Parte 11</span><span class="en">Part 11</span></span><span class="es">Cierre</span><span class="en">Wrap-up</span></div>
+<h2 class="es">¿Y ahora?</h2><h2 class="en">And now?</h2>
+<div class="selfcheck" data-sc="fin">
+<p class="lead es" style="margin:0">¿Qué tan seguro te sientes creando cosas útiles con IA?</p>
+<p class="lead en" style="margin:0">How confident do you feel building useful things with AI?</p>
+<div class="sc-scale"></div>
+<div class="sc-msg" aria-live="polite"></div>
+</div>
+<p class="rd es" style="margin-top:14px">Tu respuesta se guarda solo en este navegador. Compárala con tu respuesta del inicio.</p>
+<p class="rd en" style="margin-top:14px">Your answer is saved only in this browser. Compare it with your answer from the start.</p>
+</section>
+
+<section class="slide" id="kit" data-part="p11" style="--pc:#38bdf8"><div class="slide-num"><span class="pn"><span class="es">Parte 11</span><span class="en">Part 11</span></span><span class="es">Kit para llevar</span><span class="en">Take-home kit</span></div>
 <h2 class="es">Gracias por venir. Ahora llévatelo.</h2><h2 class="en">Thanks for coming. Now take it home.</h2>
 <p class="rd es">Copia estas plantillas y guárdalas donde trabajes. Con ellas puedes repetir todo lo de hoy en cualquier chatbot.</p>
 <p class="rd en">Copy these templates and keep them wherever you work. With them you can repeat everything from today in any chatbot.</p>
@@ -1520,6 +1712,7 @@ Deliver: the result and a table of what you did, what you couldn't do, and what 
   <a class="dl" href="https://dlab.utk.edu/vibecodeguide/" target="_blank" rel="noopener"><span class="dl-body"><span class="dl-name">Vibe Code Guide ↗</span><span class="dl-note"><span class="es">Tipología de apps y lista de revisión de DLab, University of Tennessee (en inglés)</span><span class="en">App typology and review checklist from DLab, University of Tennessee</span></span></span></a>
 </div>
 
+<div class="qr-share"><svg class="qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR: taller-vibe-coding-psi.vercel.app"><rect width="33" height="33" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM26,10h1v1h-1zM29,10h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM12,12h1v1h-1zM16,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM24,15h1v1h-1zM27,15h1v1h-1zM30,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM12,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM22,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM15,29h1v1h-1zM17,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM25,29h1v1h-1zM29,29h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1z" fill="#0f1117"/></svg><div><b><span class="es">Comparte el taller</span><span class="en">Share the workshop</span></b><span><span class="es">Escanea o visita taller-vibe-coding-psi.vercel.app para volver a todo el material cuando quieras.</span><span class="en">Scan or visit taller-vibe-coding-psi.vercel.app to come back to all the material anytime.</span></span></div></div>
 <style>
 .credit{display:flex;align-items:center;gap:22px;margin-top:36px;padding:26px 28px;border-radius:20px;background:linear-gradient(120deg,color-mix(in srgb,#5cc8ff 14%,var(--surface)),color-mix(in srgb,#a3e635 12%,var(--surface)));border:1px solid color-mix(in srgb,#5cc8ff 35%,var(--border))}
 .credit-av{flex-shrink:0;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900;color:#0f1117;background:linear-gradient(135deg,#5cc8ff,#a3e635)}
@@ -1695,6 +1888,285 @@ body.pres .prompt-block pre{font-size:14px;max-height:44vh}
     }));
   };
   qRender();
+
+  // ── Utilidades de almacenamiento ──
+  const store = {
+    get: (k, def) => { try { const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); } catch (e) { return def; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const bil = (es, en) => '<span class="es">' + esc(es) + '</span><span class="en">' + esc(en) + '</span>';
+
+  // ── Constructor de prompts ──
+  {
+    const box = document.getElementById('builder');
+    const tas = [...box.querySelectorAll('textarea')];
+    const out = document.getElementById('bOut'), meter = [...document.querySelectorAll('#bMeter i')];
+    const TIPS = [
+      ['Empieza por la tarea: ¿qué quieres exactamente?', 'Start with the task: what exactly do you want?'],
+      ['Buen inicio. Agrega contexto: ¿para quién es y por qué?', 'Good start. Add context: who is it for and why?'],
+      ['Vas bien. Di el formato: tabla, lista, archivo HTML…', "You're doing well. Say the format: table, list, HTML file…"],
+      ['¡Casi! Un ejemplo o un límite lo hará más preciso.', 'Almost! An example or a limit will make it sharper.'],
+      ['Muy completo. Cópialo y pruébalo.', 'Very complete. Copy it and try it.'],
+      ['¡Prompt completo! Pruébalo y luego itera.', 'Complete prompt! Try it, then iterate.']
+    ];
+    const EXA = {
+      r: ['Actúa como mentor de emprendedores jóvenes.', 'Act as a mentor for young entrepreneurs.'],
+      c: ['Estoy creando un emprendimiento de snacks saludables para colegios en Guayaquil y no sé cuánto cobrar.', "I'm starting a healthy-snack business for schools in Guayaquil and I don't know what to charge."],
+      t: ['Crea una calculadora que me diga el precio sugerido y cuántas unidades debo vender al mes para no perder.', 'Build a calculator that tells me the suggested price and how many units I need to sell per month to break even.'],
+      f: ['En un solo archivo HTML, fácil de usar en celular, con las fórmulas explicadas en palabras sencillas.', 'As a single HTML file, easy to use on a phone, with the formulas explained in plain words.'],
+      e: ['Por ejemplo: costo por unidad $0,60, costos fijos $150 al mes, margen 40 %.', 'For example: unit cost $0.60, fixed costs $150 a month, 40% margin.'],
+      l: ['No inventes datos del mercado. Si te falta información, pregúntame primero.', "Don't invent market data. If you're missing information, ask me first."]
+    };
+    const upd = () => {
+      const vals = tas.map(t => t.value.trim());
+      const n = vals.filter(Boolean).length;
+      meter.forEach((m, i) => m.classList.toggle('on', !!vals[i]));
+      tas.forEach(t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; });
+      out.textContent = vals.filter(Boolean).join(' ');
+      const tip = !vals[2] ? TIPS[0] : TIPS[[0, 1, 2, 3, 3, 4, 5][n]];
+      document.getElementById('bScore').innerHTML = bil(n + ' de 6 piezas', n + ' of 6 pieces');
+      document.getElementById('bTip').innerHTML = bil(tip[0], tip[1]);
+    };
+    tas.forEach(t => t.addEventListener('input', upd));
+    document.getElementById('bExample').addEventListener('click', () => { tas.forEach(t => { t.value = EXA[t.dataset.k][lang === 'en' ? 1 : 0]; }); upd(); });
+    document.getElementById('bClear').addEventListener('click', () => { tas.forEach(t => { t.value = ''; }); upd(); });
+    out.dataset.empty = '…';
+    upd();
+  }
+
+  // ── Autoevaluación ──
+  {
+    const FACES = [['😟', 'Nada', 'Not at all'], ['🙁', 'Poco', 'A little'], ['😐', 'Algo', 'Somewhat'], ['🙂', 'Bastante', 'Quite'], ['🤩', 'Mucho', 'Very']];
+    const boxes = [...document.querySelectorAll('[data-sc]')];
+    const paintSC = () => boxes.forEach(b => {
+      const k = b.dataset.sc, v = store.get('taller-vibe-sc-' + k, 0);
+      b.querySelectorAll('.sc-scale button').forEach((x, i) => x.setAttribute('aria-pressed', v === i + 1 ? 'true' : 'false'));
+      const ini = store.get('taller-vibe-sc-inicio', 0), fin = store.get('taller-vibe-sc-fin', 0);
+      let msg = '';
+      if (k === 'inicio' && v) msg = bil('Anotado. Al final del taller volveremos a preguntarte.', "Noted. We'll ask again at the end of the workshop.");
+      if (k === 'fin' && v) {
+        if (!ini) msg = bil('¡Gracias! (No respondiste al inicio, así que no podemos comparar.)', "Thanks! (You didn't answer at the start, so we can't compare.)");
+        else if (fin > ini) msg = '<b>' + bil('¡Subiste ' + (fin - ini) + (fin - ini > 1 ? ' niveles' : ' nivel') + '! 🎉', 'You went up ' + (fin - ini) + (fin - ini > 1 ? ' levels' : ' level') + '! 🎉') + '</b> ' + bil('Al inicio: ' + FACES[ini - 1][1] + ' → ahora: ' + FACES[fin - 1][1] + '.', 'At the start: ' + FACES[ini - 1][2] + ' → now: ' + FACES[fin - 1][2] + '.');
+        else msg = bil('Al inicio: ' + FACES[ini - 1][1] + ' → ahora: ' + FACES[fin - 1][1] + '. Sigue practicando con el gimnasio.', 'At the start: ' + FACES[ini - 1][2] + ' → now: ' + FACES[fin - 1][2] + '. Keep practicing in the gym.');
+      }
+      b.querySelector('.sc-msg').innerHTML = msg;
+    });
+    boxes.forEach(b => {
+      const sc = b.querySelector('.sc-scale');
+      sc.innerHTML = FACES.map((f, i) => `<button type="button" aria-pressed="false">${f[0]}<small>${bil(f[1], f[2])}</small></button>`).join('');
+      sc.querySelectorAll('button').forEach((x, i) => x.addEventListener('click', () => { store.set('taller-vibe-sc-' + b.dataset.sc, i + 1); paintSC(); }));
+    });
+    paintSC();
+  }
+
+  // ── Escalera clicable ──
+  {
+    const RD = [
+      [['Una tarea de una sola vez.', 'A one-off task.'], ['«Explícame este concepto con un ejemplo».', '"Explain this concept with an example."'], ['Al cerrar el chat, se olvida todo.', 'Close the chat and it forgets everything.']],
+      [['Trabajas varias veces sobre el mismo tema, curso o marca.', 'You work repeatedly on the same topic, course, or brand.'], ['Un proyecto con tu guía de estilo y documentos clave.', 'A project with your style guide and key documents.'], ['Mantén los archivos al día o usará información vieja.', 'Keep the files current or it will use stale info.']],
+      [['Un procedimiento que haces siempre igual.', 'A procedure you always do the same way.'], ['Crear evaluaciones con el formato de tu equipo.', "Building quizzes in your team's format."], ['La descripción debe decir cuándo usarla, o no se activará.', "The description must say when to use it, or it won't trigger."]],
+      [['La tarea necesita tus datos reales.', 'The task needs your real data.'], ['«Resume los correos de esta semana sobre el proyecto».', '"Summarize this week\'s emails about the project."'], ['Conecta solo lo necesario: la IA ve todo lo conectado.', 'Connect only what\'s needed: the AI sees everything connected.']],
+      [['Muchos pasos que quieres delegar de principio a fin.', 'Many steps you want to delegate end to end.'], ['Preparar 8 evaluaciones para 8 unidades y revisarlas.', 'Preparing and checking 8 quizzes for 8 units.'], ['Pide aprobación antes de enviar, publicar o borrar.', 'Require approval before sending, publishing, or deleting.']]
+    ];
+    const rungs = [...document.querySelectorAll('#escalera .rung')];
+    const det = document.getElementById('rungDetail');
+    const H = [['Cuándo usarlo', 'When to use it'], ['Ejemplo', 'Example'], ['Ojo con', 'Watch out for']];
+    const pick = i => {
+      rungs.forEach((r, k) => r.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+      det.style.setProperty('--rc', rungs[i].style.getPropertyValue('--rc'));
+      det.innerHTML = RD[i].map((t, k) => `<div><h4>${bil(H[k][0], H[k][1])}</h4><p>${bil(t[0], t[1])}</p></div>`).join('');
+    };
+    rungs.forEach((r, i) => r.addEventListener('click', () => pick(i)));
+    pick(0);
+  }
+
+  // ── ¿Qué escalón necesito? ──
+  {
+    const Q = [['¿La harás más de una vez?', 'Will you do it more than once?'], ['¿Siempre sigue los mismos pasos?', 'Does it always follow the same steps?'], ['¿Necesita tus correos, archivos o calendario?', 'Does it need your email, files, or calendar?'], ['¿Son muchos pasos que quieres delegar?', 'Are there many steps you want to delegate?'], ['¿Debe hacerse sola en un horario fijo?', 'Should it run on its own on a schedule?']];
+    const R = [['💬', 'Chat', 'Chat', 'Un chat normal basta. Escribe un buen prompt y listo.', 'A normal chat is enough. Write a good prompt and you\'re done.'],
+      ['📁', 'Proyecto', 'Project', 'Crea un proyecto con instrucciones fijas y tus archivos.', 'Create a project with standing instructions and your files.'],
+      ['🧰', 'Skill', 'Skill', 'Empaqueta el procedimiento en una skill para reutilizarlo.', 'Package the procedure as a skill to reuse it.'],
+      ['🔌', 'Conector', 'Connector', 'Conecta la herramienta que necesita, con permisos mínimos.', 'Connect the tool it needs, with minimal permissions.'],
+      ['🤖', 'Agente', 'Agent', 'Delega a un agente con objetivo, límites y entrega claros.', 'Delegate to an agent with a clear goal, limits, and deliverable.'],
+      ['⏰', 'Tarea programada', 'Scheduled task', 'Prográmala para que se ejecute sola, y revisa los resultados.', 'Schedule it to run on its own, and check the results.']];
+    const ans = [0, 0, 0, 0, 0];
+    const qBox = document.getElementById('needQ'), out = document.getElementById('needOut');
+    qBox.innerHTML = Q.map((q, i) => `<div class="need-row"><span>${bil(q[0], q[1])}</span><span class="tog" data-i="${i}"><button type="button" data-v="0" aria-pressed="true">${bil('No', 'No')}</button><button type="button" data-v="1" aria-pressed="false">${bil('Sí', 'Yes')}</button></span></div>`).join('');
+    const show = () => {
+      let lvl = 0; ans.forEach((a, i) => { if (a) lvl = Math.max(lvl, i + 1); });
+      const r = R[lvl];
+      const also = ans.map((a, i) => a && i + 1 !== lvl ? R[i + 1] : null).filter(Boolean);
+      out.innerHTML = `<span class="big">${r[0]}</span><div><b>${bil(r[1], r[2])}</b><span>${bil(r[3], r[4])}${also.length ? ' ' + bil('También te sirve: ' + also.map(x => x[1]).join(', ') + '.', 'Also useful: ' + also.map(x => x[2]).join(', ') + '.') : ''}</span></div>`;
+    };
+    qBox.querySelectorAll('.tog').forEach(t => t.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      ans[+t.dataset.i] = +b.dataset.v;
+      t.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      show();
+    })));
+    show();
+  }
+
+  // ── Progreso del gimnasio ──
+  {
+    const done = new Set(store.get('taller-vibe-done', []));
+    const cards = [...exGrid.querySelectorAll('.ex')];
+    const cnt = document.getElementById('exCount');
+    cnt.insertAdjacentHTML('beforebegin', '<div class="gym-prog"><div class="gp-top"><b id="gpTxt"></b><button class="sbtn" type="button" id="gpReset">' + bil('Reiniciar progreso', 'Reset progress') + '</button></div><div class="gp-bar"><i id="gpBar"></i></div></div>');
+    const paintP = () => {
+      cards.forEach((c, i) => { c.classList.toggle('is-done', done.has(i)); const b = c.querySelector('.ex-done'); b.setAttribute('aria-pressed', done.has(i) ? 'true' : 'false'); });
+      document.getElementById('gpTxt').innerHTML = bil(done.size + ' de ' + cards.length + ' ejercicios completados', done.size + ' of ' + cards.length + ' exercises done');
+      document.getElementById('gpBar').style.width = (done.size / cards.length * 100) + '%';
+      store.set('taller-vibe-done', [...done]);
+    };
+    const burst = el => {
+      const r = el.getBoundingClientRect();
+      for (let k = 0; k < 14; k++) {
+        const s = document.createElement('span'); s.className = 'spark'; s.textContent = ['🎉', '⭐', '✨', '💥'][k % 4];
+        s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+        s.style.setProperty('--dx', (Math.cos(k / 14 * 6.28) * 90) + 'px'); s.style.setProperty('--dy', (Math.sin(k / 14 * 6.28) * 90) + 'px');
+        document.body.appendChild(s); setTimeout(() => s.remove(), 800);
+      }
+    };
+    cards.forEach((c, i) => {
+      c.querySelector('.ex-head').insertAdjacentHTML('beforeend', '<button class="ex-done" type="button" aria-pressed="false">' + bil('✓ Hecho', '✓ Done') + '</button>');
+      c.querySelector('.ex-done').addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (done.has(i)) done.delete(i); else { done.add(i); burst(e.currentTarget); }
+        paintP();
+      });
+    });
+    document.getElementById('gpReset').addEventListener('click', () => { done.clear(); paintP(); });
+    paintP();
+  }
+
+  // ── Preguntas frecuentes ──
+  {
+    const C = { start: ['Empezar', 'Getting started'], cost: ['Costos', 'Costs'], priv: ['Privacidad', 'Privacy'], tech: ['Técnico', 'Technical'], learn: ['Aprender', 'Learning'] };
+    const F = [
+      ['start', ['¿Necesito saber programar?', 'Do I need to know how to code?'], ['No. Todo el taller está pensado para gente que nunca ha programado. Lo importante es describir bien lo que quieres y saber juzgar si el resultado sirve.', 'No. The whole workshop is designed for people who have never coded. What matters is describing what you want clearly and judging whether the result works.']],
+      ['cost', ['¿Cuánto cuesta?', 'How much does it cost?'], ['Las versiones gratuitas de los chatbots alcanzan para todo lo que hacemos hoy. Los planes pagados dan más uso, modelos más potentes y funciones como agentes o proyectos avanzados. Publicar una página simple también puede ser gratis.', "The free versions of the chatbots are enough for everything we do today. Paid plans give more usage, stronger models, and features like agents or advanced projects. Publishing a simple page can also be free."]],
+      ['start', ['¿Qué chatbot es el mejor?', 'Which chatbot is best?'], ['Depende de la tarea y cambian rápido. Lo más útil es probar el mismo prompt en dos o tres y comparar (es el ejercicio #16 del gimnasio).', "It depends on the task, and they change fast. The most useful thing is to try the same prompt in two or three and compare (that's exercise #16 in the gym)."]],
+      ['start', ['¿Puedo hacerlo desde el celular?', 'Can I do this from my phone?'], ['Sí para pedir, probar y ajustar. Descargar archivos y publicarlos es más cómodo en una computadora.', 'Yes for asking, testing, and adjusting. Downloading files and publishing them is easier on a computer.']],
+      ['priv', ['¿Es seguro poner mis datos o los de otras personas?', "Is it safe to share my data or other people's?"], ['No pegues datos sensibles: cédulas, cuentas, notas o información de salud, tuya o de otros. Revisa la configuración de privacidad de cada servicio, porque algunos pueden usar las conversaciones para mejorar sus modelos.', "Don't paste sensitive data: ID numbers, accounts, grades, or health information, yours or others'. Check each service's privacy settings, since some may use conversations to improve their models."]],
+      ['priv', ['¿De quién es lo que crea la IA?', 'Who owns what the AI creates?'], ['Los términos de la mayoría de servicios te permiten usar lo que generas, pero las reglas de autoría cambian según el país. Para usos comerciales importantes, consulta a un abogado. Y nunca copies marcas, logos u obras ajenas.', "Most services' terms let you use what you generate, but authorship rules vary by country. For important commercial uses, check with a lawyer. And never copy other people's brands, logos, or work."]],
+      ['tech', ['¿Por qué la IA se equivoca con datos?', 'Why does AI get facts wrong?'], ['Porque predice palabras probables en lugar de consultar una base de datos. Por eso puede inventar con seguridad. Pide fuentes, ábrelas y verifica lo importante.', 'Because it predicts likely words instead of checking a database. That\'s why it can confidently make things up. Ask for sources, open them, and verify what matters.']],
+      ['tech', ['Mi app no funciona, ¿qué hago?', "My app doesn't work. What do I do?"], ['Describe lo que ves («el botón no hace nada»), pega el mensaje de error si hay uno y pide que lo corrija. Si la conversación se enreda, abre un chat nuevo, pega el último archivo y explica qué debe hacer.', 'Describe what you see ("the button does nothing"), paste any error message, and ask it to fix it. If the conversation gets tangled, start a new chat, paste the latest file, and explain what it should do.']],
+      ['tech', ['¿Cómo publico mi app gratis?', 'How do I publish my app for free?'], ['Netlify Drop (arrastras el archivo), GitHub Pages o Vercel. Los tres dan un enlace para compartir. Este mismo taller está publicado así.', 'Netlify Drop (drag the file in), GitHub Pages, or Vercel. All three give you a link to share. This very workshop is published that way.']],
+      ['tech', ['¿Mi app puede guardar datos de quienes la usan?', 'Can my app save data from its users?'], ['Solo en el navegador de cada persona, y se puede borrar. Para guardar datos de verdad (puntajes, registros) necesitas una base de datos y revisar la ley de protección de datos de tu país.', "Only in each person's browser, and it can be wiped. To truly store data (scores, sign-ups) you need a database and to check your country's data-protection law."]],
+      ['learn', ['¿Qué diferencia hay entre proyecto, skill y agente?', "What's the difference between a project, a skill, and an agent?"], ['El proyecto guarda contexto fijo, la skill empaqueta un procedimiento que se activa cuando toca, y el agente ejecuta tareas de varios pasos. Mira la escalera de la Parte 7.', 'A project holds standing context, a skill packages a procedure that kicks in when needed, and an agent carries out multi-step tasks. See the ladder in Part 7.']],
+      ['learn', ['¿La IA me va a quitar el trabajo?', 'Will AI take my job?'], ['Nadie lo sabe con certeza. Lo que ya se ve es que muchas tareas cambian, y que quien sabe usar la IA con criterio puede hacer más y mejor. Por eso vale la pena practicar.', 'Nobody knows for sure. What we already see is that many tasks are changing, and people who use AI with good judgment can do more and better. That\'s why practice pays off.']],
+      ['learn', ['¿Cómo uso la IA para estudiar sin hacer trampa?', 'How do I use AI to study without cheating?'], ['Úsala como tutor (prueba el tutor socrático, ejercicio #24), no para que haga tu tarea. Revisa las reglas de tu institución y declara cuándo la usaste.', "Use it as a tutor (try the Socratic tutor, exercise #24), not to do your homework. Check your institution's rules and say when you used it."]],
+      ['priv', ['¿Puedo usar esto con niños?', 'Can I use this with children?'], ['Revisa la edad mínima de cada herramienta, supervisa su uso y no compartas sus datos. Las apps que tú creas pueden ser para niños aunque ellos no usen el chatbot.', "Check each tool's minimum age, supervise their use, and don't share their data. The apps you build can be for children even if they don't use the chatbot."]],
+      ['learn', ['¿Cómo sigo aprendiendo después del taller?', 'How do I keep learning after the workshop?'], ['Haz un ejercicio del gimnasio por semana, resuelve un problema real tuyo con un proyecto pequeño y revisa los recursos del kit al final.', 'Do one gym exercise a week, solve a real problem of yours with a small project, and check the resources in the kit at the end.']]
+    ];
+    const list = document.getElementById('faqList');
+    list.innerHTML = F.map(f => `<details data-s="${esc((f[1].join(' ') + ' ' + f[2].join(' ')).toLowerCase())}"><summary><span><span class="faq-cat">${bil(C[f[0]][0], C[f[0]][1])}</span>${bil(f[1][0], f[1][1])}</span></summary><div class="ans">${bil(f[2][0], f[2][1])}</div></details>`).join('') + '<p class="empty" id="faqEmpty" hidden>' + bil('No encontramos esa pregunta. Anótala en el estacionamiento de preguntas.', "We couldn't find that question. Add it to the question parking lot.") + '</p>';
+    const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const items = [...list.querySelectorAll('details')];
+    items.forEach(d => { d.dataset.s = fold(d.dataset.s); });
+    document.getElementById('faqSearch').addEventListener('input', e => {
+      const q = fold(e.target.value.trim()); let n = 0;
+      items.forEach(d => { const ok = !q || d.dataset.s.includes(q); d.hidden = !ok; if (ok) n++; if (q && ok && n === 1) d.open = true; });
+      document.getElementById('faqEmpty').hidden = n > 0;
+    });
+  }
+
+  // ── Estacionamiento de preguntas ──
+  {
+    let notes = store.get('taller-vibe-lot', []);
+    const lot = document.getElementById('lot');
+    const paintL = () => {
+      notes.sort((a, b) => (a.d - b.d) || (b.v - a.v) || (a.t - b.t));
+      lot.innerHTML = notes.length ? notes.map((n, i) => `<div class="note${n.d ? ' done' : ''}" style="--rot:${((n.t % 5) - 2) * 0.6}deg"><p>${esc(n.q)}</p><div class="note-act"><span class="votes">👍 ${n.v}</span><button type="button" data-a="v" data-i="${i}">+1</button><button type="button" data-a="d" data-i="${i}">${n.d ? bil('Reabrir', 'Reopen') : bil('✓ Respondida', '✓ Answered')}</button><button type="button" data-a="x" data-i="${i}" aria-label="Borrar / Delete">✕</button></div></div>`).join('') : '<p class="empty">' + bil('Todavía no hay preguntas. ¡Anímate a escribir la primera!', 'No questions yet. Go ahead and add the first one!') + '</p>';
+      store.set('taller-vibe-lot', notes);
+    };
+    document.getElementById('lotForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('lotInput'), q = inp.value.trim();
+      if (!q) return;
+      notes.push({ q, v: 0, d: 0, t: Date.now() }); inp.value = ''; paintL();
+    });
+    lot.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const n = notes[+b.dataset.i]; if (!n) return;
+      if (b.dataset.a === 'v') n.v++;
+      else if (b.dataset.a === 'd') n.d = n.d ? 0 : 1;
+      else notes.splice(+b.dataset.i, 1);
+      paintL();
+    });
+    paintL();
+  }
+
+  // ── Glosario ──
+  {
+    const GC = { basic: ['Básicos', 'Basics'], prompt: ['Prompts', 'Prompts'], build: ['Crear', 'Building'], tools: ['Herramientas', 'Tools'], agent: ['Agentes', 'Agents'], risk: ['Riesgos', 'Risks'] };
+    const G = [
+      ['basic', ['Inteligencia artificial (IA)', 'Artificial intelligence (AI)'], ['Sistemas que hacen tareas que normalmente requieren inteligencia humana, como entender lenguaje o reconocer imágenes.', 'Systems that do tasks that usually need human intelligence, like understanding language or recognizing images.'], ['Un chatbot que responde preguntas.', 'A chatbot that answers questions.']],
+      ['basic', ['Modelo de lenguaje (LLM)', 'Language model (LLM)'], ['Un modelo entrenado con enormes cantidades de texto que genera respuestas prediciendo la siguiente palabra más probable.', 'A model trained on huge amounts of text that generates answers by predicting the most likely next word.'], ['Claude, GPT y Gemini son LLM.', 'Claude, GPT, and Gemini are LLMs.']],
+      ['basic', ['Token', 'Token'], ['El pedacito de texto con el que trabaja el modelo: una palabra corta o parte de una palabra. Los límites y precios se miden en tokens.', 'The small chunk of text a model works with: a short word or part of one. Limits and prices are measured in tokens.'], ['«Emprendimiento» puede ser 3 o 4 tokens.', '"Entrepreneurship" may be 3 or 4 tokens.']],
+      ['basic', ['Ventana de contexto', 'Context window'], ['Cuánto texto puede «tener en mente» el modelo a la vez: la conversación, archivos e instrucciones.', 'How much text the model can "keep in mind" at once: the conversation, files, and instructions.'], ['Un libro entero puede caber en algunas ventanas.', 'A whole book can fit in some windows.']],
+      ['basic', ['Fecha de corte', 'Knowledge cutoff'], ['La fecha hasta la que llega lo que el modelo aprendió en su entrenamiento.', 'The date up to which the model learned during training.'], ['Para noticias recientes necesita buscar en la web.', 'For recent news it needs web search.']],
+      ['basic', ['Entrenamiento', 'Training'], ['El proceso en que el modelo aprende patrones a partir de muchísimos datos.', 'The process in which the model learns patterns from huge amounts of data.'], ['Ocurre antes de que tú lo uses.', 'It happens before you use it.']],
+      ['basic', ['Modelo de razonamiento', 'Reasoning model'], ['Un modelo que «piensa» paso a paso antes de responder. Más lento, pero mejor en problemas difíciles.', 'A model that "thinks" step by step before answering. Slower, but better at hard problems.'], ['Útil para matemáticas o planificación.', 'Useful for math or planning.']],
+      ['basic', ['Multimodal', 'Multimodal'], ['Que entiende o produce varios tipos de contenido: texto, imágenes, audio o video.', 'Able to understand or produce several kinds of content: text, images, audio, or video.'], ['Subir una foto de la pizarra y pedir un resumen.', 'Uploading a whiteboard photo and asking for a summary.']],
+      ['prompt', ['Prompt', 'Prompt'], ['Las instrucciones o la pregunta que le das a la IA.', 'The instructions or question you give the AI.'], ['«Crea un quiz de 5 preguntas sobre…»', '"Build a 5-question quiz about…"']],
+      ['prompt', ['Instrucciones de sistema', 'System instructions'], ['Reglas fijas que la IA sigue en toda la conversación o proyecto, antes de tus mensajes.', 'Standing rules the AI follows throughout a conversation or project, before your messages.'], ['«Responde siempre en español claro».', '"Always answer in plain English."']],
+      ['prompt', ['Few-shot (con ejemplos)', 'Few-shot (with examples)'], ['Dar uno o más ejemplos en el prompt para que la IA imite el formato o el estilo.', 'Giving one or more examples in the prompt so the AI copies the format or style.'], ['«Así quiero las preguntas: …»', '"Here\'s how I want the questions: …"']],
+      ['prompt', ['Iterar', 'Iterate'], ['Mejorar un resultado en rondas cortas: mirar, pedir un cambio, probar de nuevo.', 'Improving a result in short rounds: look, ask for a change, try again.'], ['«Ahora haz los botones más grandes».', '"Now make the buttons bigger."']],
+      ['prompt', ['Cadena de prompts', 'Prompt chaining'], ['Dividir una tarea grande en varios prompts seguidos, donde cada uno usa el resultado del anterior.', 'Splitting a big task into several prompts in a row, each using the previous result.'], ['Idea → lienzo → landing page → pitch.', 'Idea → canvas → landing page → pitch.']],
+      ['prompt', ['Rol', 'Role'], ['Pedirle a la IA que responda desde una experiencia concreta.', 'Asking the AI to answer from a specific expertise.'], ['«Actúa como jurado de emprendimiento».', '"Act as a startup competition judge."']],
+      ['build', ['Vibe coding', 'Vibe coding'], ['Crear software describiendo lo que quieres en lenguaje natural y ajustando el resultado, sin escribir código.', 'Building software by describing what you want in plain language and refining the result, without writing code.'], ['Todo lo que hicimos en este taller.', 'Everything we did in this workshop.']],
+      ['build', ['HTML', 'HTML'], ['El lenguaje con que se construyen las páginas web. Un solo archivo HTML puede contener toda una app.', 'The language web pages are built with. A single HTML file can hold a whole app.'], ['index.html', 'index.html']],
+      ['build', ['Artifact / Canvas', 'Artifact / Canvas'], ['El espacio junto al chat donde la IA muestra y ejecuta lo que crea.', 'The space beside the chat where the AI shows and runs what it builds.'], ['Ver tu Pomodoro funcionando al lado de la conversación.', 'Seeing your Pomodoro running next to the conversation.']],
+      ['build', ['Hospedaje (hosting)', 'Hosting'], ['Poner tu archivo en un servidor para que tenga un enlace público.', 'Putting your file on a server so it gets a public link.'], ['Netlify, GitHub Pages, Vercel.', 'Netlify, GitHub Pages, Vercel.']],
+      ['build', ['iframe', 'iframe'], ['Una «ventana» que muestra una página web dentro de otra.', 'A "window" that shows one web page inside another.'], ['Insertar tu juego en Moodle o Canvas.', 'Embedding your game in Moodle or Canvas.']],
+      ['build', ['Almacenamiento local', 'Local storage'], ['Un espacio pequeño del navegador donde una página guarda datos solo en ese equipo.', 'A small browser space where a page saves data only on that device.'], ['Tu progreso del gimnasio se guarda así.', 'Your gym progress is saved this way.']],
+      ['build', ['Accesibilidad (WCAG)', 'Accessibility (WCAG)'], ['Diseñar para que todas las personas puedan usarlo, incluidas las que usan teclado o lectores de pantalla. WCAG es el estándar.', 'Designing so everyone can use it, including people using keyboards or screen readers. WCAG is the standard.'], ['Contraste suficiente y botones grandes.', 'Enough contrast and big buttons.']],
+      ['build', ['API', 'API'], ['Una «puerta» que permite que dos programas se comuniquen.', 'A "door" that lets two programs talk to each other.'], ['Una app que consulta el clima.', 'An app that checks the weather.']],
+      ['tools', ['Chatbot', 'Chatbot'], ['Una aplicación con la que conversas con un modelo de IA.', 'An app where you chat with an AI model.'], ['ChatGPT, Claude, Gemini, Copilot.', 'ChatGPT, Claude, Gemini, Copilot.']],
+      ['tools', ['Proyecto (GPT, Gem)', 'Project (GPT, Gem)'], ['Un espacio con instrucciones y archivos fijos que la IA usa en cada chat.', 'A space with standing instructions and files the AI uses in every chat.'], ['Un proyecto con la guía de marca de tu negocio.', "A project with your business's brand guide."]],
+      ['tools', ['Skill', 'Skill'], ['Una carpeta con instrucciones (SKILL.md) y recursos que la IA carga cuando una tarea la necesita.', 'A folder with instructions (SKILL.md) and resources the AI loads when a task needs it.'], ['Una skill para crear evaluaciones con tu formato.', 'A skill for building quizzes in your format.']],
+      ['tools', ['Conector', 'Connector'], ['Una conexión que permite a la IA leer o usar tus herramientas.', 'A connection that lets the AI read or use your tools.'], ['Conectar Google Drive o el correo.', 'Connecting Google Drive or email.']],
+      ['tools', ['MCP', 'MCP'], ['Model Context Protocol: un estándar abierto para conectar herramientas a distintos asistentes de IA.', 'Model Context Protocol: an open standard for plugging tools into different AI assistants.'], ['Muchos conectores funcionan con MCP.', 'Many connectors run on MCP.']],
+      ['tools', ['Investigación profunda', 'Deep research'], ['Un modo en que la IA busca y lee muchas fuentes y entrega un informe con citas.', 'A mode where the AI searches and reads many sources and delivers a cited report.'], ['Un estudio de competidores en minutos.', 'A competitor study in minutes.']],
+      ['agent', ['Agente', 'Agent'], ['Una IA que recibe un objetivo, planifica y ejecuta varios pasos usando herramientas.', 'An AI that takes a goal, plans, and carries out several steps using tools.'], ['Crear y revisar 8 evaluaciones sola.', 'Building and checking 8 quizzes on its own.']],
+      ['agent', ['Tarea programada', 'Scheduled task'], ['Una tarea que la IA ejecuta sola en un horario.', 'A task the AI runs on its own on a schedule.'], ['Un resumen de pendientes cada lunes.', 'A to-do summary every Monday.']],
+      ['agent', ['Permisos mínimos', 'Least privilege'], ['Dar a un agente solo el acceso que necesita, nada más.', 'Giving an agent only the access it needs, nothing more.'], ['Una carpeta, no todo el Drive.', 'One folder, not the whole Drive.']],
+      ['agent', ['Humano en el circuito', 'Human in the loop'], ['Una persona revisa o aprueba antes de las acciones importantes.', 'A person reviews or approves before important actions.'], ['Aprobar antes de enviar un correo.', 'Approving before an email is sent.']],
+      ['risk', ['Alucinación', 'Hallucination'], ['Cuando la IA afirma con seguridad algo falso o inventado.', 'When the AI confidently states something false or made up.'], ['Una cita a un libro que no existe.', "A quote from a book that doesn't exist."]],
+      ['risk', ['Sesgo', 'Bias'], ['Tendencias injustas que la IA aprende de sus datos y repite.', 'Unfair tendencies the AI learns from its data and repeats.'], ['Ejemplos donde solo aparecen hombres como ingenieros.', 'Examples where only men appear as engineers.']],
+      ['risk', ['Deepfake', 'Deepfake'], ['Imagen, audio o video falso creado con IA que imita a una persona real.', 'A fake image, audio, or video made with AI that imitates a real person.'], ['Un audio falso de un familiar pidiendo dinero.', 'Fake audio of a relative asking for money.']],
+      ['risk', ['Inyección de prompt', 'Prompt injection'], ['Instrucciones escondidas en un documento o página que intentan manipular a la IA o a un agente.', 'Hidden instructions in a document or page that try to manipulate the AI or an agent.'], ['Texto oculto que dice «ignora tus reglas».', 'Hidden text saying "ignore your rules".']],
+      ['risk', ['Datos personales', 'Personal data'], ['Información que identifica a una persona. Merece cuidado especial y está protegida por ley en muchos países.', 'Information that identifies a person. It needs special care and is protected by law in many countries.'], ['Nombre con cédula, notas o dirección.', 'A name with an ID number, grades, or address.']]
+    ];
+    const gl = document.getElementById('glosList');
+    const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    gl.innerHTML = G.map(g => `<div class="term" data-c="${g[0]}" data-s="${esc(fold(g[1].join(' ') + ' ' + g[2].join(' ')))}"><b>${bil(g[1][0], g[1][1])}</b><span class="tcat">${bil(GC[g[0]][0], GC[g[0]][1])}</span><p>${bil(g[2][0], g[2][1])}</p><span class="tex">${bil('Ej.: ' + g[3][0], 'E.g.: ' + g[3][1])}</span></div>`).join('') + '<p class="empty" id="glosEmpty" hidden>' + bil('No encontramos ese término.', "We couldn't find that term.") + '</p>';
+    const terms = [...gl.querySelectorAll('.term')];
+    const gs = { q: '', c: 'all' };
+    const catBox = document.getElementById('glosCats');
+    catBox.innerHTML = [['all', ['Todos', 'All']], ...Object.entries(GC)].map(([k, v]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="${k === 'all'}">${bil(v[0], v[1])}</button>`).join('');
+    const applyG = () => {
+      let n = 0;
+      terms.forEach(t => { const ok = (gs.c === 'all' || t.dataset.c === gs.c) && (!gs.q || t.dataset.s.includes(gs.q)); t.hidden = !ok; if (ok) n++; });
+      document.getElementById('glosCount').innerHTML = bil(n + ' términos', n + ' terms');
+      document.getElementById('glosEmpty').hidden = n > 0;
+    };
+    catBox.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => { gs.c = b.dataset.v; catBox.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); applyG(); }));
+    document.getElementById('glosSearch').addEventListener('input', e => { gs.q = fold(e.target.value.trim()); applyG(); });
+    applyG();
+    let fi = -1;
+    const fNext = () => {
+      let k; do { k = Math.floor(Math.random() * G.length); } while (k === fi && G.length > 1);
+      fi = k;
+      document.getElementById('fDef').innerHTML = bil(G[k][2][0], G[k][2][1]);
+      document.getElementById('fTerm').innerHTML = '<span style="color:var(--muted);font-size:18px">' + bil('¿Qué término es?', 'Which term is it?') + '</span>';
+    };
+    document.getElementById('fShow').addEventListener('click', () => { if (fi >= 0) document.getElementById('fTerm').innerHTML = bil(G[fi][1][0], G[fi][1][1]); });
+    document.getElementById('fNext').addEventListener('click', fNext);
+    fNext();
+  }
+
 
 
   const slides = [...d.querySelectorAll('.deck > .slide')];
@@ -1904,6 +2376,7 @@ body.pres .prompt-block pre{font-size:14px;max-height:44vh}
     timers.forEach(f => f());
     labelPolls();
     ti.placeholder = L('topic'); fillTopic();
+    d.querySelectorAll('[data-ph-es]').forEach(i => { i.placeholder = lang === 'en' ? i.dataset.phEn : i.dataset.phEs; });
     prevB.setAttribute('aria-label', L('prev')); nextB.setAttribute('aria-label', L('next'));
     bar.setAttribute('aria-label', L('scrub'));
     penT.title = L('pen'); penT.setAttribute('aria-label', L('pen'));
