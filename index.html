@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taller de Vibe Coding</title>
-<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable un gimnasio de más de 20 ejercicios, constructor de prompts, preguntas frecuentes, glosario y un código QR para seguirlo en el celular. Creado por Roberto Grandes, de JA Ecuador. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
+<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable un gimnasio de más de 20 ejercicios, constructor de prompts, preguntas frecuentes, glosario y un código QR para seguirlo en el celular. Creado por Roberto Grandes, de JA Ecuador. Dura unas 5 horas y se puede personalizar según el perfil de cada persona. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background
     <li><a href="#preguntas" data-part="p10" style="--pc:#5cc8ff"><span class="tn-n">10</span><span class="tn-t"><span class="es">Preguntas</span><span class="en">Q&amp;A</span></span></a></li>
     <li><a href="#glosario" data-part="p11" style="--pc:#38bdf8"><span class="tn-n">11</span><span class="tn-t"><span class="es">Glosario + kit</span><span class="en">Glossary + kit</span></span></a></li>
   </ul>
+  <button class="pnav" type="button" id="persoNav" title="Personalizar / Personalize">✨ <span class="lbl"><span class="es">Personalizar</span><span class="en">Personalize</span></span></button>
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button>
     <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
@@ -140,10 +141,12 @@ body.pres .qr-card{width:clamp(210px,16vw,300px)}body.pres .qr-card .qr-svg{widt
     <p class="hero-sub es">Crea herramientas, juegos y páginas interactivas conversando con una IA, sin saber programar. Para cualquier persona que quiera aprender: estudiantes, docentes, emprendedores y profesionales. Y un vistazo a lo que viene: skills, conectores y agentes.</p>
     <p class="hero-sub en">Build tools, games, and interactive pages by talking to an AI, with no coding required. For anyone who wants to learn: students, teachers, entrepreneurs, and professionals. Plus a look at what's next: skills, connectors, and agents.</p>
     <ul class="meta-row">
-      <li><small><span class="es">Duración</span><span class="en">Length</span></small><span class="es">≈ 3 h, o por módulos</span><span class="en">≈ 3 h, or by module</span></li>
+      <li><small><span class="es">Duración</span><span class="en">Length</span></small><span class="es">5 h, con descanso</span><span class="en">5 h, with a break</span></li>
+      <li><small><span class="es">Enfoque</span><span class="en">Approach</span></small><span class="es">⅓ teoría · ⅔ práctica</span><span class="en">⅓ theory · ⅔ practice</span></li>
       <li><small><span class="es">Formato</span><span class="en">Format</span></small><span class="es">Manos a la obra</span><span class="en">Hands-on</span></li>
       <li><small><span class="es">Trae</span><span class="en">Bring</span></small><span class="es">Tu laptop y buena vibra</span><span class="en">Your laptop and good vibes</span></li>
     </ul>
+    <div class="perso-cta"><button class="pbtn" type="button" id="persoOpen"></button><button class="pbtn ghost" type="button" id="persoOff" hidden><span class="es">Volver al taller genérico</span><span class="en">Back to the general workshop</span></button><div class="hello" id="persoHello" hidden aria-live="polite"></div></div>
   </div><a class="qr-card" href="https://taller-vibe-coding-psi.vercel.app/" target="_blank" rel="noopener"><svg class="qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR: taller-vibe-coding-psi.vercel.app"><rect width="33" height="33" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM17,5h1v1h-1zM20,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM13,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM11,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM26,10h1v1h-1zM29,10h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM18,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM24,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM12,12h1v1h-1zM16,12h1v1h-1zM18,12h1v1h-1zM19,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM26,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM16,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM26,13h1v1h-1zM29,13h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM2,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM5,15h1v1h-1zM7,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM24,15h1v1h-1zM27,15h1v1h-1zM30,15h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM12,16h1v1h-1zM16,16h1v1h-1zM19,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM30,16h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM26,17h1v1h-1zM27,17h1v1h-1zM29,17h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM22,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM24,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM6,21h1v1h-1zM7,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM15,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM10,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM18,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM12,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM22,25h1v1h-1zM26,25h1v1h-1zM27,25h1v1h-1zM29,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM14,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM14,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM23,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM11,29h1v1h-1zM12,29h1v1h-1zM15,29h1v1h-1zM17,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM21,29h1v1h-1zM22,29h1v1h-1zM25,29h1v1h-1zM29,29h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1z" fill="#0f1117"/></svg><b><span class="es">Escanea y síguelo en tu celular</span><span class="en">Scan to follow on your phone</span></b><small>taller-vibe-coding-psi.vercel.app</small></a></div></div>
 </section>
 
@@ -425,16 +428,17 @@ Don't invent sources: if you're unsure about one, say so.</pre></div>
 <h2 class="es">El taller de hoy</h2><h2 class="en">Today's workshop</h2>
 <div class="agenda">
   <a class="ag" href="#portada" style="--pc:#5cc8ff"><span class="ag-n">1</span><span class="ag-t">0:00</span><b><span class="es">¿Qué es la IA y el vibe coding?</span><span class="en">What are AI and vibe coding?</span></b><span class="ag-d"><span class="es">Cómo funciona un modelo, buenos prompts, uso ético de la información y qué podemos crear</span><span class="en">How a model works, good prompts, ethical use of information, and what we can build</span></span></a>
-  <a class="ag" href="#p2" style="--pc:#f0a832"><span class="ag-n">2</span><span class="ag-t">0:25</span><b><span class="es">De cero a Pomodoro</span><span class="en">From zero to Pomodoro</span></b><span class="ag-d"><span class="es">Crea y descarga tu primera app funcionando</span><span class="en">Build and download your first working app</span></span></a>
-  <a class="ag" href="#p3" style="--pc:#7c6ef7"><span class="ag-n">3</span><span class="ag-t">0:45</span><b><span class="es">Tu caja de herramientas</span><span class="en">Your toolkit</span></b><span class="ag-d"><span class="es">Evaluaciones, lecciones con scroll, escenarios y una guía de estilo</span><span class="en">Quizzes, scrolling lessons, scenarios, and a style guide</span></span></a>
-  <a class="ag" href="#p4" style="--pc:#22c55e"><span class="ag-n">4</span><span class="ag-t">1:00</span><b><span class="es">Minijuegos</span><span class="en">Mini-games</span></b><span class="ag-d"><span class="es">Construimos en vivo un juego con un tema del público</span><span class="en">Live-build a game on a topic from the room</span></span></a>
-  <a class="ag" href="#p5" style="--pc:#f472b6"><span class="ag-n">5</span><span class="ag-t">1:15</span><b><span class="es">Publicar y revisar</span><span class="en">Deliver and review</span></b><span class="ag-d"><span class="es">Hospedaje web, plataformas de cursos y lista de revisión</span><span class="en">Web hosting, course platforms, and a review checklist</span></span></a>
-  <a class="ag" href="#emprender" style="--pc:#a3e635"><span class="ag-n">6</span><span class="ag-t">1:25</span><b><span class="es">IA para emprender y trabajar</span><span class="en">AI for business and work</span></b><span class="ag-d"><span class="es">Validar ideas, landing page, números, investigación y pitch</span><span class="en">Validate ideas, landing page, numbers, research, and pitch</span></span></a>
-  <a class="ag" href="#futuro" style="--pc:#e879f9"><span class="ag-n">7</span><span class="ag-t">1:50</span><b><span class="es">Más allá del chat</span><span class="en">Beyond the chat</span></b><span class="ag-d"><span class="es">Proyectos, skills, conectores, agentes y automatizaciones</span><span class="en">Projects, skills, connectors, agents, and automations</span></span></a>
-  <a class="ag" href="#responsable" style="--pc:#facc15"><span class="ag-n">8</span><span class="ag-t">2:10</span><b><span class="es">IA responsable</span><span class="en">Responsible AI</span></b><span class="ag-d"><span class="es">Privacidad, verificación, deepfakes y límites para agentes</span><span class="en">Privacy, verification, deepfakes, and limits for agents</span></span></a>
-  <a class="ag" href="#gimnasio" style="--pc:#f87171"><span class="ag-n">9</span><span class="ag-t">2:20</span><b><span class="es">Gimnasio de IA</span><span class="en">AI gym</span></b><span class="ag-d"><span class="es">24 ejercicios por nivel y un reto final en parejas</span><span class="en">24 exercises by level and a final challenge in pairs</span></span></a>
-  <a class="ag" href="#preguntas" style="--pc:#5cc8ff"><span class="ag-n">10</span><span class="ag-t">2:50</span><b><span class="es">Preguntas</span><span class="en">Q&amp;A</span></b><span class="ag-d"><span class="es">Preguntas frecuentes, preguntas del público y muestra de lo que hiciste</span><span class="en">FAQ, audience questions, and show &amp; tell</span></span></a>
-  <a class="ag" href="#glosario" style="--pc:#38bdf8"><span class="ag-n">11</span><span class="ag-t">3:00</span><b><span class="es">Glosario y kit para llevar</span><span class="en">Glossary and take-home kit</span></b><span class="ag-d"><span class="es">Términos clave, autoevaluación final y cómo seguir aprendiendo</span><span class="en">Key terms, final self-check, and how to keep learning</span></span></a>
+  <a class="ag" href="#p2" style="--pc:#f0a832"><span class="ag-n">2</span><span class="ag-t">0:50</span><b><span class="es">De cero a Pomodoro</span><span class="en">From zero to Pomodoro</span></b><span class="ag-d"><span class="es">Crea y descarga tu primera app funcionando</span><span class="en">Build and download your first working app</span></span></a>
+  <a class="ag" href="#p3" style="--pc:#7c6ef7"><span class="ag-n">3</span><span class="ag-t">1:10</span><b><span class="es">Tu caja de herramientas</span><span class="en">Your toolkit</span></b><span class="ag-d"><span class="es">Evaluaciones, lecciones con scroll, escenarios y una guía de estilo</span><span class="en">Quizzes, scrolling lessons, scenarios, and a style guide</span></span></a>
+  <a class="ag" href="#p4" style="--pc:#22c55e"><span class="ag-n">4</span><span class="ag-t">1:40</span><b><span class="es">Minijuegos</span><span class="en">Mini-games</span></b><span class="ag-d"><span class="es">Construimos en vivo un juego con un tema del público</span><span class="en">Live-build a game on a topic from the room</span></span></a>
+  <div class="ag-break">☕ <span class="es">Descanso · 15 min</span><span class="en">Break · 15 min</span></div>
+  <a class="ag" href="#p5" style="--pc:#f472b6"><span class="ag-n">5</span><span class="ag-t">2:15</span><b><span class="es">Publicar y revisar</span><span class="en">Deliver and review</span></b><span class="ag-d"><span class="es">Hospedaje web, plataformas de cursos y lista de revisión</span><span class="en">Web hosting, course platforms, and a review checklist</span></span></a>
+  <a class="ag" href="#emprender" style="--pc:#a3e635"><span class="ag-n">6</span><span class="ag-t">2:30</span><b><span class="es">IA para emprender y trabajar</span><span class="en">AI for business and work</span></b><span class="ag-d"><span class="es">Validar ideas, landing page, números, investigación y pitch</span><span class="en">Validate ideas, landing page, numbers, research, and pitch</span></span></a>
+  <a class="ag" href="#futuro" style="--pc:#e879f9"><span class="ag-n">7</span><span class="ag-t">3:05</span><b><span class="es">Más allá del chat</span><span class="en">Beyond the chat</span></b><span class="ag-d"><span class="es">Proyectos, skills, conectores, agentes y automatizaciones</span><span class="en">Projects, skills, connectors, agents, and automations</span></span></a>
+  <a class="ag" href="#responsable" style="--pc:#facc15"><span class="ag-n">8</span><span class="ag-t">3:30</span><b><span class="es">IA responsable</span><span class="en">Responsible AI</span></b><span class="ag-d"><span class="es">Privacidad, verificación, deepfakes y límites para agentes</span><span class="en">Privacy, verification, deepfakes, and limits for agents</span></span></a>
+  <a class="ag" href="#gimnasio" style="--pc:#f87171"><span class="ag-n">9</span><span class="ag-t">3:50</span><b><span class="es">Gimnasio de IA</span><span class="en">AI gym</span></b><span class="ag-d"><span class="es">24 ejercicios por nivel y un reto final en parejas</span><span class="en">24 exercises by level and a final challenge in pairs</span></span></a>
+  <a class="ag" href="#preguntas" style="--pc:#5cc8ff"><span class="ag-n">10</span><span class="ag-t">4:30</span><b><span class="es">Preguntas</span><span class="en">Q&amp;A</span></b><span class="ag-d"><span class="es">Preguntas frecuentes, preguntas del público y muestra de lo que hiciste</span><span class="en">FAQ, audience questions, and show &amp; tell</span></span></a>
+  <a class="ag" href="#glosario" style="--pc:#38bdf8"><span class="ag-n">11</span><span class="ag-t">4:45</span><b><span class="es">Glosario y kit para llevar</span><span class="en">Glossary and take-home kit</span></b><span class="ag-d"><span class="es">Términos clave, autoevaluación final y cómo seguir aprendiendo</span><span class="en">Key terms, final self-check, and how to keep learning</span></span></a>
 </div></section>
 
 <section class="slide" id="hoy" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">Lo que vamos a crear</span><span class="en">What we'll make</span></div>
@@ -452,7 +456,7 @@ Don't invent sources: if you're unsure about one, say so.</pre></div>
 <!-- ═════════ PARTE 2 ═════════ -->
 <section class="slide slide-opener" id="p2" data-part="p2" style="--pc:#f0a832">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 2</span><span class="en">Part 2</span> · 0:25</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 2</span><span class="en">Part 2</span> · 0:50</div>
   <h2 class="opener-title es">De cero a Pomodoro</h2><h2 class="opener-title en">From zero to Pomodoro</h2>
   <p class="hero-sub keep es">Todos construimos un temporizador que funciona. Juntos.</p><p class="hero-sub keep en">Everyone builds a working timer. Together.</p>
   <ul class="goals es"><li>Un primer logro rápido</li><li>Crear y descargar un archivo HTML</li></ul>
@@ -606,7 +610,7 @@ comment the code as if you were explaining it to a beginner.</pre></div></detail
 <!-- ═════════ PARTE 3 ═════════ -->
 <section class="slide slide-opener" id="p3" data-part="p3" style="--pc:#7c6ef7">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 3</span><span class="en">Part 3</span> · 0:45</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 3</span><span class="en">Part 3</span> · 1:10</div>
   <h2 class="opener-title es">Tu caja de herramientas</h2><h2 class="opener-title en">Your toolkit</h2>
   <p class="hero-sub keep es">Tres sprints. Elige tu aventura.</p><p class="hero-sub keep en">Three sprints. Pick your adventure.</p>
   <ul class="goals es"><li>Crear elementos visuales de aprendizaje</li><li>Armar una guía de estilo reutilizable</li></ul>
@@ -815,7 +819,7 @@ Keep it under two pages.</pre></div></section>
 <!-- ═════════ PARTE 4 ═════════ -->
 <section class="slide slide-opener" id="p4" data-part="p4" style="--pc:#22c55e">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 4</span><span class="en">Part 4</span> · 1:00</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 4</span><span class="en">Part 4</span> · 1:40</div>
   <h2 class="opener-title es">Minijuegos</h2><h2 class="opener-title en">Mini-games</h2>
   <p class="hero-sub keep es">Puntos, metas y retroalimentación, ahora al alcance de cualquiera.</p><p class="hero-sub keep en">Points, goals, and feedback, now within reach of anyone.</p>
   <ul class="goals es"><li>Ver lo que se puede gamificar con vibe coding</li></ul><ul class="goals en"><li>See what you can gamify with vibe coding</li></ul></div></section>
@@ -973,7 +977,7 @@ swapping them makes a whole new game.</pre></div></details></section>
 <!-- ═════════ PARTE 5 ═════════ -->
 <section class="slide slide-opener" id="p5" data-part="p5" style="--pc:#f472b6">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 5</span><span class="en">Part 5</span> · 1:15</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 5</span><span class="en">Part 5</span> · 2:15</div>
   <h2 class="opener-title es">Cómo publicarlo</h2><h2 class="opener-title en">How to deliver it</h2>
   <p class="hero-sub keep es">Ya lo construiste. ¿Cómo llega a la gente?</p><p class="hero-sub keep en">You built it. How does it reach people?</p></div></section>
 
@@ -1053,7 +1057,7 @@ a.host b::after{content:' ↗';color:var(--pc)}
 <!-- ═════════ PARTE 6 · EMPRENDER ═════════ -->
 <section class="slide slide-opener" id="emprender" data-part="p6" style="--pc:#a3e635">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 6</span><span class="en">Part 6</span> · 1:25</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 6</span><span class="en">Part 6</span> · 2:30</div>
   <h2 class="opener-title es">IA para emprender y trabajar</h2><h2 class="opener-title en">AI for business and work</h2>
   <p class="hero-sub keep es">De una idea a un plan, una página, un pitch y una investigación, con la IA como socia de trabajo.</p>
   <p class="hero-sub keep en">From an idea to a plan, a page, a pitch, and research, with AI as a working partner.</p>
@@ -1177,7 +1181,7 @@ ______________</pre></div></section>
 <!-- ═════════ PARTE 6 · MÁS ALLÁ DEL CHAT ═════════ -->
 <section class="slide slide-opener" id="futuro" data-part="p7" style="--pc:#e879f9">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 7</span><span class="en">Part 7</span> · 1:50 <span class="new-tag"><span class="es">Lo que viene</span><span class="en">What's next</span></span></div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 7</span><span class="en">Part 7</span> · 3:05 <span class="new-tag"><span class="es">Lo que viene</span><span class="en">What's next</span></span></div>
   <h2 class="opener-title es">Más allá del chat</h2><h2 class="opener-title en">Beyond the chat</h2>
   <p class="hero-sub keep es">La IA está pasando de responder preguntas a recordar tu contexto, seguir tus procedimientos, conectarse a tus herramientas y hacer tareas completas.</p>
   <p class="hero-sub keep en">AI is moving from answering questions to remembering your context, following your procedures, connecting to your tools, and finishing whole tasks.</p>
@@ -1427,7 +1431,7 @@ Deliver: the HTML files and a table of what you did, what you couldn't do, and w
 <!-- ═════════ PARTE 7 · IA RESPONSABLE ═════════ -->
 <section class="slide slide-opener" id="responsable" data-part="p8" style="--pc:#facc15">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 8</span><span class="en">Part 8</span> · 2:10</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 8</span><span class="en">Part 8</span> · 3:30</div>
   <h2 class="opener-title es">IA responsable</h2><h2 class="opener-title en">Responsible AI</h2>
   <p class="hero-sub keep es">Mientras más puede hacer la IA, más importan las reglas que tú pones.</p><p class="hero-sub keep en">The more AI can do, the more the rules you set matter.</p></div></section>
 
@@ -1521,7 +1525,7 @@ Deliver: the HTML files and a table of what you did, what you couldn't do, and w
 <!-- ═════════ PARTE 9 · GIMNASIO ═════════ -->
 <section class="slide slide-opener" id="gimnasio" data-part="p9" style="--pc:#f87171">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 9</span><span class="en">Part 9</span> · 2:20</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 9</span><span class="en">Part 9</span> · 3:50</div>
   <h2 class="opener-title es">Gimnasio de IA</h2><h2 class="opener-title en">AI gym</h2>
   <p class="hero-sub keep es">Ejercicios para practicar hoy y seguir entrenando en casa. Elige tu nivel y tu tema.</p>
   <p class="hero-sub keep en">Exercises to practice today and keep training at home. Pick your level and your topic.</p>
@@ -1611,7 +1615,7 @@ body.pres .ex-grid{max-height:62vh;overflow:auto;padding-right:6px}
 <!-- ═════════ PARTE 10 ═════════ -->
 <section class="slide slide-opener" id="preguntas" data-part="p10" style="--pc:#5cc8ff">
   <div class="bgart"></div>
-  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 10</span><span class="en">Part 10</span> · 2:50</div>
+  <div class="hero-inner"><div class="opener-num"><span class="es">Parte 10</span><span class="en">Part 10</span> · 4:30</div>
   <h2 class="opener-title es">¿Preguntas? ¿Quién quiere mostrar algo?</h2><h2 class="opener-title en">Questions? Who wants to show something?</h2>
   <p class="hero-sub keep es">Muéstranos lo que hiciste. Sin presión.</p><p class="hero-sub keep en">Show us what you made. No pressure.</p></div></section>
 
@@ -1778,6 +1782,84 @@ Deliver: the result and a table of what you did, what you couldn't do, and what 
 </div>
 </section>
 </main>
+<style>
+.perso-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.pbtn{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:46px;background:linear-gradient(120deg,#ffd27a,#ff8a65);color:#1a1209}
+.pbtn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.hello{flex-basis:100%;font-size:16px;color:#ffd9a8;line-height:1.5}
+.hello b{color:#fff}
+.pnav{font-family:inherit;font-size:12px;font-weight:800;color:#1a1209;background:linear-gradient(120deg,#ffd27a,#ff8a65);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.pnav.on{background:var(--surface);color:#ffd27a;border:1px solid #ffd27a}
+@media(max-width:700px){.pnav .lbl{display:none}}
+.modal{position:fixed;inset:0;z-index:1000;background:rgba(5,6,10,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh 16px}
+.modal.open{display:flex}
+.mbox{width:min(720px,100%);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px 26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.mbox h2{font-size:26px;font-weight:900;margin-bottom:6px}
+.mbox .sub{font-size:15px;color:var(--muted);margin-bottom:18px;line-height:1.5}
+.fld{display:block;margin-bottom:14px}
+.fld>span{display:block;font-size:13px;font-weight:800;color:#ffd27a;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:10px 12px}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:#ffd27a}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-family:inherit;font-size:14px;font-weight:700;color:var(--muted);background:var(--bg);border:1.5px solid var(--border);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.opt[aria-pressed=true]{color:#1a1209;background:#ffd27a;border-color:#ffd27a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mact{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:8px}
+.priv{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.grp[hidden]{display:none}
+.ferr{color:#fca5a5;font-size:14px;min-height:1.2em}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.foryou{margin-top:18px;max-width:780px;background:rgba(255,210,122,.12);border:1px solid rgba(255,210,122,.55);border-radius:14px;padding:14px 18px;font-size:16px;line-height:1.55;color:#fde7c4}
+.foryou b{color:#ffd27a}
+.ag-key{display:inline-block;margin-left:8px;font-size:11px;font-weight:800;color:#1a1209;background:#ffd27a;border-radius:999px;padding:2px 8px;vertical-align:middle}
+.ag-break{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;font-weight:700;color:var(--muted);border:1px dashed var(--border);border-radius:10px;padding:9px}
+.pctx{color:#ffd27a}
+.badge.fy{color:#1a1209;background:#ffd27a;border-color:#ffd27a}
+.plan{display:grid;gap:8px;max-width:780px;margin-top:12px}
+.plan div{background:var(--surface);border:1px solid var(--border);border-left:4px solid #ffd27a;border-radius:10px;padding:12px 16px;font-size:15px;color:var(--muted)}
+.plan b{color:var(--text)}
+</style>
+<div class="modal" id="persoModal" role="dialog" aria-modal="true" aria-labelledby="persoTitle">
+  <form class="mbox" id="persoForm" novalidate>
+    <h2 id="persoTitle"><span class="es">✨ Personaliza el taller</span><span class="en">✨ Personalize the workshop</span></h2>
+    <p class="sub"><span class="es">Cuéntanos un poco de ti y el taller adaptará sus ejemplos, prompts, ejercicios recomendados y consejos a tus necesidades. Todo es opcional salvo tu perfil.</span><span class="en">Tell us a bit about yourself and the workshop will adapt its examples, prompts, recommended exercises, and tips to your needs. Everything is optional except your profile.</span></p>
+    <div class="two">
+      <label class="fld"><span><span class="es">Tu nombre</span><span class="en">Your name</span></span><input id="pfName" type="text" maxlength="40" autocomplete="given-name" data-ph-es="Ej.: Andrea" data-ph-en="E.g.: Andrea"></label>
+      <label class="fld"><span><span class="es">Ciudad</span><span class="en">City</span></span><input id="pfCity" type="text" maxlength="50" data-ph-es="Ej.: Cuenca" data-ph-en="E.g.: Cuenca"></label>
+    </div>
+    <div class="fld"><span><span class="es">¿Quién eres? *</span><span class="en">Who are you? *</span></span><div class="opts" id="pfRole"></div></div>
+    <div class="grp" data-roles="entrepreneur professional other" hidden>
+      <div class="two">
+        <label class="fld"><span><span class="es">Industria o sector</span><span class="en">Industry or sector</span></span><input id="pfInd" type="text" maxlength="60" list="indList" data-ph-es="Ej.: alimentos y bebidas" data-ph-en="E.g.: food and beverage"></label>
+        <label class="fld"><span><span class="es">Productos o servicios que ofreces o usas</span><span class="en">Products or services you offer or use</span></span><input id="pfProd" type="text" maxlength="80" data-ph-es="Ej.: postres por encargo, catering" data-ph-en="E.g.: custom desserts, catering"></label>
+      </div>
+      <div class="fld"><span><span class="es">¿En qué áreas trabajas o quieres mejorar? (elige varias)</span><span class="en">Which areas do you work in or want to improve? (pick several)</span></span><div class="opts" id="pfAreas"></div></div>
+    </div>
+    <div class="grp" data-roles="student_hs student_uni" hidden>
+      <div class="two">
+        <label class="fld"><span><span class="es">Carrera o especialidad (si aplica)</span><span class="en">Major or track (if any)</span></span><input id="pfMajor" type="text" maxlength="60" data-ph-es="Ej.: Ingeniería Comercial, bachillerato técnico" data-ph-en="E.g.: Business, technical track"></label>
+        <label class="fld"><span><span class="es">Materias que te interesan o te cuestan</span><span class="en">Subjects you like or find hard</span></span><input id="pfSubjS" type="text" maxlength="80" data-ph-es="Ej.: matemáticas, química, inglés" data-ph-en="E.g.: math, chemistry, Spanish"></label>
+      </div>
+    </div>
+    <div class="grp" data-roles="teacher" hidden>
+      <div class="two">
+        <label class="fld"><span><span class="es">Materias que enseñas</span><span class="en">Subjects you teach</span></span><input id="pfSubjT" type="text" maxlength="80" data-ph-es="Ej.: biología, emprendimiento" data-ph-en="E.g.: biology, entrepreneurship"></label>
+        <div class="fld"><span><span class="es">Nivel en el que enseñas</span><span class="en">Level you teach</span></span><div class="opts" id="pfTLevel"></div></div>
+      </div>
+    </div>
+    <datalist id="indList"></datalist>
+    <label class="fld"><span><span class="es">¿Qué proyectos o trabajos haces o quieres hacer?</span><span class="en">What projects or work do you do or want to do?</span></span><textarea id="pfProj" rows="2" maxlength="240" data-ph-es="Ej.: vender postres por Instagram y organizar pedidos" data-ph-en="E.g.: sell desserts on Instagram and organize orders"></textarea></label>
+    <div class="fld"><span><span class="es">Tu experiencia con IA</span><span class="en">Your experience with AI</span></span><div class="opts" id="pfLevel"></div></div>
+    <div class="fld"><span><span class="es">¿Qué quieres lograr? (elige varios)</span><span class="en">What do you want to achieve? (pick several)</span></span><div class="opts" id="pfGoals"></div></div>
+    <div class="ferr" id="pfErr" aria-live="polite"></div>
+    <div class="mact">
+      <button type="button" class="pbtn ghost" id="pfCancel"><span class="es">Cancelar</span><span class="en">Cancel</span></button>
+      <button type="submit" class="pbtn"><span class="es">Personalizar mi taller</span><span class="en">Personalize my workshop</span></button>
+    </div>
+    <p class="priv"><span class="es">🔒 Tus respuestas se guardan solo en este navegador y no se envían a ningún lado. No escribas datos sensibles como cédula, teléfono o cuentas.</span><span class="en">🔒 Your answers are saved only in this browser and never sent anywhere. Don't enter sensitive data like ID numbers, phone numbers, or accounts.</span></p>
+  </form>
+</div>
+
 
 <style>
 .pager{display:flex;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;align-items:center;gap:6px;background:rgba(8,9,13,.9);border:1px solid #3a3f58;border-radius:999px;padding:6px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
@@ -2251,6 +2333,208 @@ body.pres .prompt-block pre{font-size:14px;max-height:44vh}
       }));
     };
     draw();
+  }
+
+
+  // ── Personalización opcional ──
+  {
+    const ROLES = { student_hs: ['Estudiante de colegio', 'High school student', 'estudiante de colegio', 'a high school student'], student_uni: ['Estudiante universitario', 'University student', 'estudiante universitario', 'a university student'], entrepreneur: ['Emprendedor/a', 'Entrepreneur', 'emprendedor/a', 'an entrepreneur'], teacher: ['Docente', 'Teacher', 'docente', 'a teacher'], professional: ['Profesional o empleado/a', 'Professional or employee', 'profesional', 'a professional'], other: ['Otro', 'Other', 'persona curiosa por la IA', 'a person curious about AI'] };
+    const LEVELS = { new: ['Soy nuevo/a', "I'm brand new", 'principiante', 'beginner'], some: ['La he usado un poco', "I've used it a bit", 'intermedia', 'intermediate'], adv: ['La uso seguido', 'I use it often', 'avanzada', 'advanced'] };
+    const GOALS = { learn: ['Aprender y estudiar', 'Learn and study'], biz: ['Emprender o vender', 'Start or grow a business'], teach: ['Enseñar', 'Teach'], prod: ['Ahorrar tiempo en mi trabajo', 'Save time at work'], create: ['Crear apps y juegos', 'Build apps and games'] };
+    const AREAS = { sales: ['Ventas', 'Sales'], mkt: ['Marketing', 'Marketing'], fin: ['Finanzas y contabilidad', 'Finance and accounting'], ops: ['Operaciones y logística', 'Operations and logistics'], hr: ['Talento humano', 'People and HR'], cs: ['Atención al cliente', 'Customer service'], tech: ['Tecnología', 'Technology'], mgmt: ['Dirección y estrategia', 'Leadership and strategy'], prodn: ['Producción', 'Production'] };
+    const TLEV = { school: ['Escuela', 'Primary school'], hs: ['Colegio', 'High school'], uni: ['Universidad', 'University'], corp: ['Capacitación en empresas', 'Corporate training'] };
+    const IND = [['Alimentos y bebidas', 'Food and beverage'], ['Comercio y retail', 'Retail and commerce'], ['Tecnología', 'Technology'], ['Educación', 'Education'], ['Salud y bienestar', 'Health and wellness'], ['Turismo y hotelería', 'Tourism and hospitality'], ['Agricultura y agroindustria', 'Agriculture and agribusiness'], ['Manufactura', 'Manufacturing'], ['Servicios financieros', 'Financial services'], ['Construcción e inmobiliaria', 'Construction and real estate'], ['Moda y textil', 'Fashion and textiles'], ['Arte, diseño y medios', 'Arts, design, and media'], ['Logística y transporte', 'Logistics and transport'], ['ONG y sociedad civil', 'Nonprofits and civil society'], ['Servicios profesionales', 'Professional services']];
+    const KEY = 'taller-vibe-perso';
+    let P = store.get(KEY, null);
+    const $ = id => document.getElementById(id);
+    const modal = $('persoModal');
+    const LI = () => (lang === 'en' ? 1 : 0);
+    const grp = r => r && r.startsWith('student') ? 'stu' : r === 'teacher' ? 'tea' : r === 'entrepreneur' ? 'ent' : r === 'professional' ? 'pro' : 'oth';
+    const list = (keys, dict, i) => (keys || []).map(k => dict[k] && dict[k][i]).filter(Boolean).join(', ');
+    const topic = () => {
+      const g = grp(P.role);
+      return (g === 'stu' ? (P.subjS || P.major) : g === 'tea' ? P.subjT : (P.prod || P.ind)) || P.proj || '';
+    };
+
+    // Chips del formulario
+    const chips = (boxId, dict, multi) => {
+      const box = $(boxId);
+      box.innerHTML = Object.entries(dict).map(([k, v]) => `<button type="button" class="opt" data-k="${k}" aria-pressed="false">${bil(v[0], v[1])}</button>`).join('');
+      box.addEventListener('click', e => {
+        const b = e.target.closest('.opt'); if (!b) return;
+        if (multi) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        else box.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+        if (boxId === 'pfRole') showGroups();
+      });
+    };
+    const getChips = id => [...$(id).querySelectorAll('.opt[aria-pressed=true]')].map(b => b.dataset.k);
+    const setChips = (id, keys) => $(id).querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', (keys || []).includes(b.dataset.k) ? 'true' : 'false'));
+    chips('pfRole', ROLES, false); chips('pfLevel', LEVELS, false); chips('pfGoals', GOALS, true); chips('pfAreas', AREAS, true); chips('pfTLevel', TLEV, false);
+    const showGroups = () => { const r = getChips('pfRole')[0] || ''; modal.querySelectorAll('.grp').forEach(g => { g.hidden = !g.dataset.roles.split(' ').includes(r); }); };
+
+    const FIELDS = { name: 'pfName', city: 'pfCity', ind: 'pfInd', prod: 'pfProd', major: 'pfMajor', subjS: 'pfSubjS', subjT: 'pfSubjT', proj: 'pfProj' };
+    let lastFocus = null;
+    const open = () => {
+      lastFocus = document.activeElement;
+      $('indList').innerHTML = IND.map(x => `<option value="${esc(x[LI()])}"></option>`).join('');
+      const Q = P || {};
+      Object.entries(FIELDS).forEach(([k, id]) => { $(id).value = Q[k] || ''; });
+      setChips('pfRole', Q.role ? [Q.role] : []); setChips('pfLevel', Q.level ? [Q.level] : []); setChips('pfGoals', Q.goals); setChips('pfAreas', Q.areas); setChips('pfTLevel', Q.tlevel ? [Q.tlevel] : []);
+      $('pfErr').textContent = ''; showGroups();
+      modal.classList.add('open'); setTimeout(() => $('pfName').focus(), 30);
+    };
+    const close = () => { modal.classList.remove('open'); if (lastFocus) lastFocus.focus(); };
+    $('persoForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const role = getChips('pfRole')[0];
+      if (!role) { $('pfErr').textContent = lang === 'en' ? 'Pick who you are to continue.' : 'Elige quién eres para continuar.'; return; }
+      const N = { on: true, role, level: getChips('pfLevel')[0] || '', goals: getChips('pfGoals'), areas: getChips('pfAreas'), tlevel: getChips('pfTLevel')[0] || '' };
+      Object.entries(FIELDS).forEach(([k, id]) => { N[k] = $(id).value.trim(); });
+      const g = grp(role);
+      if (g !== 'ent' && g !== 'pro' && g !== 'oth') { N.ind = ''; N.prod = ''; N.areas = []; }
+      if (g !== 'stu') { N.major = ''; N.subjS = ''; }
+      if (g !== 'tea') { N.subjT = ''; N.tlevel = ''; }
+      P = N; store.set(KEY, P); close(); apply();
+    });
+    $('pfCancel').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) { e.stopImmediatePropagation(); close(); } }, true);
+    $('persoOpen').addEventListener('click', open);
+    $('persoNav').addEventListener('click', open);
+    $('persoOff').addEventListener('click', () => { if (P) { P.on = false; store.set(KEY, P); } clear(); });
+
+    // Contexto para los prompts
+    const ctx = i => {
+      const R = ROLES[P.role], s = [];
+      if (i === 0) {
+        s.push('Contexto sobre mí: soy ' + R[2] + (P.city ? ' en ' + P.city : ''));
+        if (P.ind) s.push('trabajo en el sector de ' + P.ind);
+        if (P.prod) s.push('productos o servicios: ' + P.prod);
+        if (P.areas && P.areas.length) s.push('áreas: ' + list(P.areas, AREAS, 0).toLowerCase());
+        if (P.major) s.push('estudio ' + P.major);
+        if (P.subjS) s.push('materias que me interesan o me cuestan: ' + P.subjS);
+        if (P.subjT) s.push('enseño ' + P.subjT + (P.tlevel ? ' (' + TLEV[P.tlevel][0].toLowerCase() + ')' : ''));
+        if (P.proj) s.push('mis proyectos: ' + P.proj);
+        if (P.level) s.push('mi experiencia con IA es ' + LEVELS[P.level][2]);
+        return s.join('; ') + '. Adapta los ejemplos, el vocabulario y las propuestas a mi realidad.';
+      }
+      s.push('About me: I am ' + R[3] + (P.city ? ' in ' + P.city : ''));
+      if (P.ind) s.push('I work in ' + P.ind);
+      if (P.prod) s.push('products or services: ' + P.prod);
+      if (P.areas && P.areas.length) s.push('areas: ' + list(P.areas, AREAS, 1).toLowerCase());
+      if (P.major) s.push('I study ' + P.major);
+      if (P.subjS) s.push('subjects I like or find hard: ' + P.subjS);
+      if (P.subjT) s.push('I teach ' + P.subjT + (P.tlevel ? ' (' + TLEV[P.tlevel][1].toLowerCase() + ')' : ''));
+      if (P.proj) s.push('my projects: ' + P.proj);
+      if (P.level) s.push('my AI experience is ' + LEVELS[P.level][3]);
+      return s.join('; ') + '. Adapt the examples, vocabulary, and suggestions to my situation.';
+    };
+
+    // Notas «Para ti» por parte
+    const forYou = () => {
+      const g = grp(P.role), n = P.name, c = P.city, t = topic() || (lang === 'en' ? 'your topic' : 'tu tema');
+      const pr = P.proj || t, ar = [list(P.areas, AREAS, 0).toLowerCase(), list(P.areas, AREAS, 1).toLowerCase()];
+      const tl = P.tlevel ? [TLEV[P.tlevel][0].toLowerCase(), TLEV[P.tlevel][1].toLowerCase()] : ['', ''];
+      const prE = P.proj || topic() || 'your projects', prS = P.proj || topic() || 'tus proyectos', tS = topic() || 'tu tema', tE = topic() || 'your topic';
+      const pick = o => o[g] || o.oth;
+      return {
+        p2: [(n ? n + ', mientras' : 'Mientras') + ' construyes el Pomodoro, piensa cómo te ayudaría a concentrarte en ' + prS + '.', (n ? n + ', as' : 'As') + ' you build the Pomodoro, think about how it could help you focus on ' + prE + '.'],
+        p3: pick({ stu: ['Convierte tus apuntes de ' + tS + ' en una evaluación rápida o en tarjetas para estudiar.', 'Turn your ' + tE + ' notes into a quick check or flashcards to study.'], tea: ['Haz cada sprint con un tema real de ' + tS + (tl[0] ? ' para ' + tl[0] : '') + ': saldrás con material listo para tu clase.', 'Run each sprint with a real ' + tE + ' topic' + (tl[1] ? ' for ' + tl[1] : '') + ": you'll leave with class-ready material."], ent: ['Una evaluación o lección interactiva sirve para capacitar a tu equipo o enseñar a tus clientes sobre ' + tS + '.', 'A quiz or interactive lesson can train your team or teach your customers about ' + tE + '.'], pro: ['Piensa en una capacitación de ' + (ar[0] || 'tu área') + ' que podrías convertir en una lección interactiva.', 'Think of a ' + (ar[1] || 'team') + ' training you could turn into an interactive lesson.'], oth: ['Elige un tema de ' + tS + ' para cada sprint.', 'Pick a ' + tE + ' topic for each sprint.'] }),
+        p4: ['Tema sugerido para tu minijuego: ' + tS + '. Ya lo dejamos escrito en el prompt.', 'Suggested topic for your mini-game: ' + tE + ". We've already filled it into the prompt."],
+        p5: g === 'tea' ? ['Revisa la diapositiva «Si enseñas» para insertar tus actividades en tu plataforma de cursos.', 'Check the "If you teach" slide to embed your activities in your course platform.'] : ['Publica lo que crees y compártelo con las personas involucradas en ' + prS + '.', 'Publish what you build and share it with the people involved in ' + prE + '.'],
+        emprender: pick({ ent: ['⭐ Esta parte es clave para ti: aplica cada prompt a ' + (P.prod || P.ind || prS) + (c ? ' en ' + c : '') + '.', '⭐ This part is key for you: apply every prompt to ' + (P.prod || P.ind || prE) + (c ? ' in ' + c : '') + '.'], stu: ['Aunque no tengas un negocio, practica con una idea que resuelva un problema de tu comunidad' + (c ? ' en ' + c : '') + '.', "Even if you don't have a business, practice with an idea that solves a problem in your community" + (c ? ' in ' + c : '') + '.'], tea: ['Úsala para enseñar emprendimiento: tus estudiantes pueden validar sus ideas con estos prompts.', 'Use it to teach entrepreneurship: your students can validate their ideas with these prompts.'], pro: ['Aplica la investigación de mercado y las calculadoras a un proyecto de ' + (ar[0] || 'tu trabajo') + '.', 'Apply the market research and calculators to a ' + (ar[1] || 'work') + ' project.'], oth: ['Prueba cada prompt con ' + prS + '.', 'Try every prompt with ' + prE + '.'] }),
+        futuro: ['¿Qué tarea repetitiva de ' + prS + ' podrías convertir en una skill o una tarea programada?' + (ar[0] ? ' Pista: en ' + ar[0] + ' suele haber reportes, correos y seguimientos que se repiten.' : ''), 'Which repetitive task in ' + prE + ' could become a skill or a scheduled task?' + (ar[1] ? ' Hint: ' + ar[1] + ' usually has recurring reports, emails, and follow-ups.' : '')],
+        responsable: pick({ stu: ['Revisa las reglas de IA de tu colegio o universidad y declara siempre cómo la usaste.', 'Check your school or university AI rules and always disclose how you used it.'], tea: ['Piensa qué reglas de IA compartirás con tus estudiantes y cómo evaluarás trabajos hechos con IA.', "Think about which AI rules you'll share with your students and how you'll assess AI-assisted work."], ent: ['Cuida los datos de tus clientes: nunca pegues listas con nombres, teléfonos o pagos en un chatbot.', "Protect your customers' data: never paste lists with names, phone numbers, or payments into a chatbot."], pro: ['Revisa la política de IA de tu empresa antes de conectar herramientas o subir documentos internos.', "Check your company's AI policy before connecting tools or uploading internal documents."], oth: ['Antes de compartir algo hecho con IA, verifícalo y di cómo lo hiciste.', 'Before sharing something made with AI, verify it and say how you made it.'] }),
+        gimnasio: ['Marcamos con ⭐ los ejercicios recomendados para ti. Para el reto final, usa un problema real de ' + prS + '.', 'We marked the exercises recommended for you with ⭐. For the final challenge, use a real problem from ' + prE + '.'],
+        preguntas: [(n ? n + ', anota' : 'Anota') + ' en el estacionamiento tus dudas sobre cómo aplicar la IA a ' + prS + '.', (n ? n + ', add' : 'Add') + ' your questions about applying AI to ' + prE + ' to the parking lot.']
+      };
+    };
+
+    // Recomendaciones del gimnasio y partes clave
+    const recSets = () => {
+      const g = grp(P.role), w = {};
+      const add = (c, n) => { w[c] = (w[c] || 0) + n; };
+      ({ stu: ['learn', 'critical', 'games', 'create'], tea: ['learn', 'games', 'critical', 'agents'], ent: ['biz', 'prod', 'agents'], pro: ['prod', 'agents', 'biz', 'critical'], oth: [] })[g].forEach((c, i, a) => add(c, a.length - i + 1));
+      const GC = { learn: ['learn', 'critical'], biz: ['biz'], teach: ['learn', 'games'], prod: ['prod', 'agents'], create: ['create', 'games'] };
+      (P.goals || []).forEach(k => (GC[k] || []).forEach(c => add(c, 2)));
+      const AC = { sales: ['biz'], mkt: ['biz'], fin: ['prod', 'biz'], ops: ['prod', 'agents'], hr: ['learn'], cs: ['learn'], tech: ['agents', 'create'], mgmt: ['agents', 'critical'], prodn: ['prod'] };
+      (P.areas || []).forEach(k => (AC[k] || []).forEach(c => add(c, 1)));
+      const lv = { new: [1, 2], some: [1, 2, 3], adv: [2, 3] }[P.level] || [1, 2, 3];
+      return { w, cats: new Set(Object.keys(w)), lv };
+    };
+    const keyParts = () => {
+      const s = new Set({ stu: [1, 9], tea: [3, 4, 5], ent: [6, 9], pro: [6, 7], oth: [9] }[grp(P.role)]);
+      const GK = { learn: 1, biz: 6, teach: 3, prod: 7, create: 4 };
+      (P.goals || []).forEach(k => GK[k] && s.add(GK[k]));
+      return [...s].sort((a, b) => a - b);
+    };
+
+    const origCards = [...exGrid.querySelectorAll('.ex')];
+    let autoTopic = '';
+    const clear = () => {
+      document.querySelectorAll('.pctx,.foryou,.ag-key,.badge.fy,#persoPlan,#recNote').forEach(x => x.remove());
+      origCards.forEach(c => exGrid.appendChild(c));
+      $('persoHello').hidden = true; $('persoHello').innerHTML = '';
+      $('persoOff').hidden = true;
+      $('persoOpen').innerHTML = bil('✨ ¿Quieres personalizar el taller a tus necesidades?', '✨ Want to personalize the workshop to your needs?');
+      $('persoNav').classList.remove('on');
+      const ti2 = $('topicInput');
+      if (autoTopic && ti2.value === autoTopic) { ti2.value = ''; ti2.dispatchEvent(new Event('input')); }
+      autoTopic = '';
+    };
+    const apply = () => {
+      clear();
+      if (!P || !P.on) return;
+      const R = ROLES[P.role], kp = keyParts();
+      const PN = [0, ['Fundamentos', 'Foundations'], ['Pomodoro', 'Pomodoro'], ['Herramientas', 'Toolkit'], ['Minijuegos', 'Mini-games'], ['Publicar', 'Deliver'], ['Emprender', 'Business'], ['Más allá del chat', 'Beyond the chat'], ['IA responsable', 'Responsible AI'], ['Gimnasio', 'AI gym']];
+      const kpn = j => kp.map(n => n + ' (' + PN[n][j] + ')').join(', ');
+      // Saludo
+      const hello = $('persoHello');
+      hello.innerHTML = '<b>' + bil('Hola' + (P.name ? ', ' + P.name : '') + '.', 'Hi' + (P.name ? ', ' + P.name : '') + '.') + '</b> ' + bil('Este taller está adaptado para ti como ' + R[2] + (P.city ? ' en ' + P.city : '') + '. Partes clave para ti: ' + kpn(0) + '. Los prompts ya incluyen tu contexto (en dorado).', 'This workshop is adapted for you as ' + R[3] + (P.city ? ' in ' + P.city : '') + '. Key parts for you: ' + kpn(1) + '. The prompts now include your context (in gold).');
+      hello.hidden = false; $('persoOff').hidden = false;
+      $('persoOpen').innerHTML = bil('✏️ Editar mi personalización', '✏️ Edit my personalization');
+      $('persoNav').classList.add('on');
+      // Contexto en prompts
+      const cx = [ctx(0), ctx(1)];
+      document.querySelectorAll('.prompt-block:not(.cl) pre.es, .prompt-block:not(.cl) pre.en').forEach(pre => {
+        const s = document.createElement('span'); s.className = 'pctx';
+        s.textContent = '\n\n' + cx[pre.classList.contains('en') ? 1 : 0];
+        pre.appendChild(s);
+      });
+      // Notas por parte
+      const fy = forYou();
+      Object.entries(fy).forEach(([id, txt]) => {
+        const sec = document.getElementById(id); if (!sec) return;
+        const box = sec.querySelector('.hero-inner'); if (!box) return;
+        box.insertAdjacentHTML('beforeend', '<div class="foryou"><b>' + bil('Para ti: ', 'For you: ') + '</b>' + bil(txt[0], txt[1]) + '</div>');
+      });
+      // Partes clave en la agenda
+      document.querySelectorAll('.agenda .ag').forEach(a => {
+        const n = +a.querySelector('.ag-n').textContent;
+        if (kp.includes(n)) a.querySelector('b').insertAdjacentHTML('beforeend', '<span class="ag-key">' + bil('⭐ Clave para ti', '⭐ Key for you') + '</span>');
+      });
+      // Ejercicios recomendados
+      const { cats, lv, w } = recSets();
+      const rec = [];
+      origCards.forEach((c, i) => {
+        const ok = (!cats.size || cats.has(c.dataset.c)) && lv.includes(+c.dataset.l);
+        if (ok) { rec.push(i); c.querySelector('.ex-head .badge').insertAdjacentHTML('beforebegin', '<span class="badge fy">' + bil('⭐ Para ti', '⭐ For you') + '</span>'); }
+      });
+      rec.sort((a, b) => ((w[origCards[b].dataset.c] || 0) - (w[origCards[a].dataset.c] || 0)) || (a - b));
+      rec.slice().reverse().forEach(i => exGrid.insertBefore(origCards[i], exGrid.firstChild));
+      $('exCount').insertAdjacentHTML('afterend', '<div class="ex-count" id="recNote">' + bil('⭐ ' + rec.length + ' ejercicios recomendados para ti, al inicio de la lista.', '⭐ ' + rec.length + ' exercises recommended for you, at the top of the list.') + '</div>');
+      // Plan de 4 semanas
+      const plan = rec.slice(0, 4);
+      if (plan.length) {
+        const html = '<div id="persoPlan"><h3 style="margin-top:28px">' + bil('Tu plan de 4 semanas', 'Your 4-week plan') + '</h3><div class="plan">' + plan.map((i, w) => '<div><b>' + bil('Semana ' + (w + 1), 'Week ' + (w + 1)) + ':</b> #' + (i + 1) + ' ' + bil(EX[i].es.t, EX[i].en.t) + ' — ' + bil(EX[i].es.m, EX[i].en.m) + '</div>').join('') + '</div></div>';
+        const qs = document.querySelector('#kit .qr-share');
+        if (qs) qs.insertAdjacentHTML('beforebegin', html);
+      }
+      // Tema del minijuego
+      const ti2 = $('topicInput'), tp = topic();
+      if (tp && !ti2.value.trim()) { ti2.value = tp; autoTopic = tp; ti2.dispatchEvent(new Event('input')); }
+    };
+    setTimeout(apply, 0);
   }
 
   const slides = [...d.querySelectorAll('.deck > .slide')];
