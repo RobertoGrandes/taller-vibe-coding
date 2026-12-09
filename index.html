@@ -277,6 +277,62 @@ body.pres .qr-card{width:clamp(210px,16vw,300px)}body.pres .qr-card .qr-svg{widt
 </section>
 
 <style>
+.eth6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 16px}
+.e6{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--ec);border-radius:14px;padding:18px}
+.e6 .ico{font-size:26px;display:block;margin-bottom:8px}
+.e6 b{display:block;font-size:16px;margin-bottom:6px;color:var(--text)}
+.e6 p{font-size:14px!important;margin:0!important;line-height:1.55!important}
+.eth-opts{display:flex;gap:10px;flex-wrap:wrap}
+.eth-opts button{flex:1;min-width:120px;font-family:inherit;font-size:16px;font-weight:800;padding:13px;border-radius:12px;border:2px solid var(--border);background:var(--surface2);color:var(--text);cursor:pointer;min-height:48px}
+.eth-opts button:hover:not(:disabled){border-color:var(--pc)}
+.eth-opts button.right{border-color:var(--green);background:rgba(34,197,94,.15)}
+.eth-opts button.wrong{border-color:var(--red);background:rgba(239,68,68,.15)}
+@media(max-width:860px){.eth6{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.eth6{grid-template-columns:1fr}}
+</style>
+<section class="slide" id="etica" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">IA ética</span><span class="en">Ethical AI</span></div>
+<h2 class="es">Usar la IA con ética: seis hábitos</h2><h2 class="en">Using AI ethically: six habits</h2>
+<p class="rd es">La IA puede ayudarte a aprender más rápido o a dejar de pensar. La diferencia está en cómo manejas la información que te da.</p>
+<p class="rd en">AI can help you learn faster or stop thinking altogether. The difference is how you handle the information it gives you.</p>
+<div class="eth6">
+  <div class="e6" style="--ec:#5cc8ff"><span class="ico">🧠</span><b><span class="es">Piensa primero</span><span class="en">Think first</span></b><p class="es">Usa la IA para entender y practicar, no para evitar pensar. Intenta antes de preguntar.</p><p class="en">Use AI to understand and practice, not to skip thinking. Try before you ask.</p></div>
+  <div class="e6" style="--ec:#a3e635"><span class="ico">🔎</span><b><span class="es">Verifica</span><span class="en">Verify</span></b><p class="es">Abre las fuentes que cita: ¿existen y dicen eso? Un dato sin fuente es una suposición.</p><p class="en">Open the sources it cites: do they exist and say that? A fact with no source is a guess.</p></div>
+  <div class="e6" style="--ec:#f0a832"><span class="ico">⚖️</span><b><span class="es">Contrasta</span><span class="en">Cross-check</span></b><p class="es">Busca el dato en al menos dos fuentes independientes y confiables, y compara puntos de vista.</p><p class="en">Find the fact in at least two independent, reliable sources, and compare viewpoints.</p></div>
+  <div class="e6" style="--ec:#f472b6"><span class="ico">✍️</span><b><span class="es">Hazlo tuyo</span><span class="en">Make it yours</span></b><p class="es">No copies y pegues. Reescribe con tus palabras, agrega tus ideas y tus ejemplos.</p><p class="en">Don't copy and paste. Rewrite in your own words and add your ideas and examples.</p></div>
+  <div class="e6" style="--ec:#e879f9"><span class="ico">📌</span><b><span class="es">Cita y declara</span><span class="en">Cite and disclose</span></b><p class="es">Cita las fuentes originales y di cómo usaste la IA. Presentar como propio lo ajeno es plagio.</p><p class="en">Cite the original sources and say how you used AI. Passing off others' work as yours is plagiarism.</p></div>
+  <div class="e6" style="--ec:#fb923c"><span class="ico">🤝</span><b><span class="es">Respeta</span><span class="en">Respect</span></b><p class="es">Los datos de otras personas, la autoría ajena y las reglas de tu colegio, universidad o trabajo.</p><p class="en">Other people's data, others' authorship, and the rules of your school, university, or workplace.</p></div>
+</div>
+<div class="callout"><div class="callout-label"><span class="es">La pregunta clave</span><span class="en">The key question</span></div>
+<p class="es">¿Podría explicar esto con mis propias palabras y defenderlo si me preguntan?</p>
+<p class="en">Could I explain this in my own words and defend it if someone asked?</p></div>
+</section>
+
+<section class="slide" id="etico-o-no" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">IA ética · Juego en grupo</span><span class="en">Ethical AI · Group game</span></div>
+<h2 class="es">¿Ético o no?</h2><h2 class="en">Ethical or not?</h2>
+<p class="rd es">Lee cada situación en voz alta. El grupo vota con la mano y luego revelan la respuesta.</p>
+<p class="rd en">Read each situation aloud. The group votes by show of hands, then reveal the answer.</p>
+<div class="quiz" id="ethGame"></div>
+</section>
+
+<section class="slide" id="verificar" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">IA ética · Herramientas</span><span class="en">Ethical AI · Tools</span></div>
+<h2 class="es">Pon a prueba la respuesta antes de usarla</h2><h2 class="en">Test the answer before you use it</h2>
+<p class="rd es">La misma IA puede ayudarte a revisar lo que te dijo. Úsala como punto de partida para verificar, nunca como la última palabra.</p>
+<p class="rd en">The same AI can help you check what it told you. Use it as a starting point for verification, never as the final word.</p>
+<div class="prompt-block"><div class="prompt-head"><span class="prompt-title"><span class="es">Prompt de verificación</span><span class="en">Verification prompt</span></span><button class="copy-btn" type="button"></button></div><pre class="es">Revisa tu respuesta anterior como un verificador de datos:
+1. Haz una lista de cada afirmación que se pueda comprobar.
+2. Marca cuáles podrían estar equivocadas, desactualizadas o ser opiniones.
+3. Para cada una, dime dónde puedo verificarla (tipo de fuente confiable) y qué debería buscar.
+4. Dame un punto de vista distinto o una crítica que valga la pena considerar.
+No inventes fuentes: si no estás seguro de una, dilo.</pre><pre class="en">Review your previous answer like a fact-checker:
+1. List every claim that can be checked.
+2. Flag which ones could be wrong, outdated, or opinion.
+3. For each, tell me where I can verify it (a reliable type of source) and what to look for.
+4. Give me a different viewpoint or a criticism worth considering.
+Don't invent sources: if you're unsure about one, say so.</pre></div>
+<div class="prompt-block"><div class="prompt-head"><span class="prompt-title"><span class="es">Declaración de uso de IA (para tus trabajos)</span><span class="en">AI use statement (for your work)</span></span><button class="copy-btn" type="button"></button></div><pre class="es">Uso de IA: utilicé ______________ (herramienta) para ______________ (por ejemplo: generar ideas, explicar un concepto, revisar la redacción). Verifiqué la información con ______________ (fuentes). El análisis, las conclusiones y la redacción final son míos.</pre><pre class="en">AI use: I used ______________ (tool) to ______________ (for example: brainstorm, explain a concept, review the writing). I verified the information with ______________ (sources). The analysis, conclusions, and final writing are my own.</pre></div>
+</section>
+
+<style>
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .col{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 22px 10px}
 .col.good{border-top:3px solid var(--green)}.col.good h3{color:var(--green)}.col.good li::before{background:var(--green)}
@@ -368,7 +424,7 @@ body.pres .qr-card{width:clamp(210px,16vw,300px)}body.pres .qr-card .qr-svg{widt
 <section class="slide" id="agenda" data-part="p1" style="--pc:#5cc8ff"><div class="slide-num"><span class="pn"><span class="es">Parte 1</span><span class="en">Part 1</span></span><span class="es">El plan</span><span class="en">The plan</span></div>
 <h2 class="es">El taller de hoy</h2><h2 class="en">Today's workshop</h2>
 <div class="agenda">
-  <a class="ag" href="#portada" style="--pc:#5cc8ff"><span class="ag-n">1</span><span class="ag-t">0:00</span><b><span class="es">¿Qué es la IA y el vibe coding?</span><span class="en">What are AI and vibe coding?</span></b><span class="ag-d"><span class="es">Cómo funciona un modelo, cómo escribir buenos prompts y qué podemos crear</span><span class="en">How a model works, how to write good prompts, and what we can build</span></span></a>
+  <a class="ag" href="#portada" style="--pc:#5cc8ff"><span class="ag-n">1</span><span class="ag-t">0:00</span><b><span class="es">¿Qué es la IA y el vibe coding?</span><span class="en">What are AI and vibe coding?</span></b><span class="ag-d"><span class="es">Cómo funciona un modelo, buenos prompts, uso ético de la información y qué podemos crear</span><span class="en">How a model works, good prompts, ethical use of information, and what we can build</span></span></a>
   <a class="ag" href="#p2" style="--pc:#f0a832"><span class="ag-n">2</span><span class="ag-t">0:25</span><b><span class="es">De cero a Pomodoro</span><span class="en">From zero to Pomodoro</span></b><span class="ag-d"><span class="es">Crea y descarga tu primera app funcionando</span><span class="en">Build and download your first working app</span></span></a>
   <a class="ag" href="#p3" style="--pc:#7c6ef7"><span class="ag-n">3</span><span class="ag-t">0:45</span><b><span class="es">Tu caja de herramientas</span><span class="en">Your toolkit</span></b><span class="ag-d"><span class="es">Evaluaciones, lecciones con scroll, escenarios y una guía de estilo</span><span class="en">Quizzes, scrolling lessons, scenarios, and a style guide</span></span></a>
   <a class="ag" href="#p4" style="--pc:#22c55e"><span class="ag-n">4</span><span class="ag-t">1:00</span><b><span class="es">Minijuegos</span><span class="en">Mini-games</span></b><span class="ag-d"><span class="es">Construimos en vivo un juego con un tema del público</span><span class="en">Live-build a game on a topic from the room</span></span></a>
@@ -2128,6 +2184,7 @@ body.pres .prompt-block pre{font-size:14px;max-height:44vh}
       ['risk', ['Sesgo', 'Bias'], ['Tendencias injustas que la IA aprende de sus datos y repite.', 'Unfair tendencies the AI learns from its data and repeats.'], ['Ejemplos donde solo aparecen hombres como ingenieros.', 'Examples where only men appear as engineers.']],
       ['risk', ['Deepfake', 'Deepfake'], ['Imagen, audio o video falso creado con IA que imita a una persona real.', 'A fake image, audio, or video made with AI that imitates a real person.'], ['Un audio falso de un familiar pidiendo dinero.', 'Fake audio of a relative asking for money.']],
       ['risk', ['Inyección de prompt', 'Prompt injection'], ['Instrucciones escondidas en un documento o página que intentan manipular a la IA o a un agente.', 'Hidden instructions in a document or page that try to manipulate the AI or an agent.'], ['Texto oculto que dice «ignora tus reglas».', 'Hidden text saying "ignore your rules".']],
+      ['risk', ['Plagio', 'Plagiarism'], ['Presentar como propio el trabajo, las ideas o las palabras de otra persona (o de una IA) sin reconocerlo.', "Presenting someone else's (or an AI's) work, ideas, or words as your own without credit."], ['Entregar un ensayo escrito por la IA como si fuera tuyo.', 'Turning in an AI-written essay as your own.']],
       ['risk', ['Datos personales', 'Personal data'], ['Información que identifica a una persona. Merece cuidado especial y está protegida por ley en muchos países.', 'Information that identifies a person. It needs special care and is protected by law in many countries.'], ['Nombre con cédula, notas o dirección.', 'A name with an ID number, grades, or address.']]
     ];
     const gl = document.getElementById('glosList');
@@ -2159,6 +2216,42 @@ body.pres .prompt-block pre{font-size:14px;max-height:44vh}
   }
 
 
+
+
+  // ── Juego ¿Ético o no? ──
+  {
+    const OPT = [['✅ Ético', '✅ Ethical'], ['⚠️ Con cuidado', '⚠️ Careful'], ['❌ No ético', '❌ Not ethical']];
+    const S = [
+      [2, ['Le pides a la IA que escriba tu ensayo y lo entregas como si fuera tuyo.', 'You ask AI to write your essay and turn it in as your own.'], ['Es plagio: presentas como propio un trabajo que no hiciste. Además, no aprendes nada.', "It's plagiarism: you present work you didn't do as your own. And you learn nothing."]],
+      [0, ['Usas la IA para que te explique un tema que no entendiste y luego escribes tu propio resumen.', "You use AI to explain a topic you didn't understand, then write your own summary."], ['La usas para aprender, y el resumen es tuyo. Así sí.', 'You use it to learn, and the summary is yours. That works.']],
+      [1, ['Copias en tu presentación una cifra que te dio la IA sin revisar de dónde sale.', 'You put a figure from the AI in your presentation without checking where it came from.'], ['Puede estar inventada o desactualizada. Verifícala en una fuente confiable antes de usarla.', 'It could be made up or outdated. Check it in a reliable source before using it.']],
+      [2, ['Pegas en el chatbot la lista de notas de tus compañeros con sus nombres.', "You paste your classmates' grades with their names into the chatbot."], ['Son datos personales de otras personas, compartidos sin su permiso.', "That's other people's personal data, shared without their permission."]],
+      [0, ['Pides a la IA que mejore la redacción de tu texto y lo declaras en una nota al final.', 'You ask AI to polish the wording of your text and say so in a note at the end.'], ['Es transparente y el contenido es tuyo. Solo revisa que las reglas de tu clase o trabajo lo permitan.', 'It\'s transparent and the content is yours. Just check that your class or workplace rules allow it.']],
+      [2, ['Copias un párrafo de un artículo, le pides a la IA que lo parafrasee «para que no se note» y no citas al autor.', 'You copy a paragraph from an article, ask AI to paraphrase it "so no one notices," and don\'t cite the author.'], ['Sigue siendo plagio: la idea es de otra persona. Parafrasear no reemplaza citar.', "It's still plagiarism: the idea belongs to someone else. Paraphrasing doesn't replace citing."]],
+      [0, ['Usas la IA para crear preguntas de práctica antes de un examen.', 'You use AI to create practice questions before an exam.'], ['Es una gran forma de estudiar. Revisa que las respuestas sean correctas.', 'A great way to study. Just check that the answers are correct.']],
+      [1, ['Le pides a la IA un resumen de una noticia de hoy y lo compartes en tus redes.', "You ask AI to summarize today's news and share it on social media."], ['Puede no tener información reciente o mezclar datos. Lee la noticia original y comparte esa fuente.', 'It may lack recent information or mix up facts. Read the original story and share that source.']]
+    ];
+    const g = document.getElementById('ethGame');
+    let i = 0, sc = 0;
+    const draw = () => {
+      if (i >= S.length) {
+        g.innerHTML = `<div class="qz-q">${bil('¡Listo! Coincidieron en ' + sc + ' de ' + S.length + ' situaciones.', 'Done! You matched ' + sc + ' of ' + S.length + ' situations.')}</div><p style="margin:0 0 6px">${bil('Regla de oro: si no podrías explicarlo con tus palabras ni decir de dónde salió, todavía no está listo para usarse.', "Golden rule: if you couldn't explain it in your own words or say where it came from, it isn't ready to use yet.")}</p><button class="qz-next" type="button" id="ethAgain">${bil('Jugar otra vez', 'Play again')}</button>`;
+        document.getElementById('ethAgain').addEventListener('click', () => { i = 0; sc = 0; draw(); });
+        return;
+      }
+      const s = S[i];
+      g.innerHTML = `<div class="qz-top"><span>${bil('Situación ' + (i + 1) + ' de ' + S.length, 'Situation ' + (i + 1) + ' of ' + S.length)}</span><span>${bil('Aciertos: ' + sc, 'Correct: ' + sc)}</span></div><div class="qz-q">${bil(s[1][0], s[1][1])}</div><div class="eth-opts">${OPT.map((o, k) => `<button type="button" data-k="${k}">${bil(o[0], o[1])}</button>`).join('')}</div><div class="qz-fb" aria-live="polite"></div>`;
+      g.querySelectorAll('.eth-opts button').forEach(b => b.addEventListener('click', () => {
+        const k = +b.dataset.k, ok = k === s[0];
+        if (ok) sc++;
+        g.querySelectorAll('.eth-opts button').forEach(x => { x.disabled = true; if (+x.dataset.k === s[0]) x.classList.add('right'); });
+        if (!ok) b.classList.add('wrong');
+        g.querySelector('.qz-fb').innerHTML = `<b>${bil(OPT[s[0]][0] + '.', OPT[s[0]][1] + '.')}</b> ${bil(s[2][0], s[2][1])}<br><button class="qz-next" type="button">${bil('Siguiente →', 'Next →')}</button>`;
+        g.querySelector('.qz-next').addEventListener('click', () => { i++; draw(); });
+      }));
+    };
+    draw();
+  }
 
   const slides = [...d.querySelectorAll('.deck > .slide')];
   const tn = [...d.querySelectorAll('.pt-nav a')];
