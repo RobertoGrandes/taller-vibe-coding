@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taller de Vibe Coding</title>
-<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable un gimnasio de más de 20 ejercicios, constructor de prompts, preguntas frecuentes, glosario y un código QR para seguirlo en el celular. Creado por Roberto Grandes, de JA Ecuador. Dura unas 5 horas y se puede personalizar según el perfil de cada persona. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
+<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable un gimnasio de más de 20 ejercicios, constructor de prompts, preguntas frecuentes, glosario y un código QR para seguirlo en el celular. Creado por Roberto Grandes, de JA Ecuador. Incluye un asistente de IA que explica paso a paso. Dura unas 5 horas y se puede personalizar según el perfil de cada persona. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -1787,6 +1787,54 @@ Deliver: the result and a table of what you did, what you couldn't do, and what 
 </section>
 </main>
 <style>
+.cbtn{position:fixed;right:18px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 62px);z-index:330;display:flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;font-weight:800;color:#0f1117;background:linear-gradient(120deg,var(--accent2),#a3e635);border:0;border-radius:999px;padding:12px 16px;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.cbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.chat{position:fixed;right:18px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 120px);z-index:340;width:min(420px,calc(100vw - 24px));height:min(620px,calc(100vh - 200px));display:none;flex-direction:column;background:var(--surface);border:1px solid #3a3f58;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+.chat.open{display:flex}
+.chat-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent2) 18%,var(--surface)),color-mix(in srgb,#a3e635 12%,var(--surface)));border-bottom:1px solid var(--border)}
+.chat-h .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent2),#a3e635);font-size:18px;flex-shrink:0}
+.chat-h b{display:block;font-size:15px}
+.chat-h small{display:block;font-size:12px;color:var(--muted)}
+.chat-h .x{margin-left:auto;display:flex;gap:4px}
+.chat-h .x button{width:34px;height:34px;border-radius:8px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px}
+.chat-h .x button:hover{background:rgba(255,255,255,.08);color:var(--text)}
+.chat-b{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.msg{max-width:88%;font-size:15px;line-height:1.55;padding:10px 13px;border-radius:14px;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:color-mix(in srgb,var(--accent2) 22%,var(--surface2));border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--surface2);border-bottom-left-radius:4px;color:var(--text)}
+.msg.a p{margin:0 0 8px!important;font-size:15px!important;color:var(--text)!important;line-height:1.55!important}
+.msg.a p:last-child{margin-bottom:0!important}
+.msg.a ol,.msg.a ul{margin:4px 0 8px 20px}
+.msg.a li{margin-bottom:4px}
+.msg.a code{font-size:.85em}
+.msg.err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4)}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:var(--surface2);border-radius:14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat-s{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.chat-s button{font-family:inherit;font-size:12.5px;font-weight:700;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:7px 11px;cursor:pointer}
+.chat-s button:hover{border-color:var(--accent2)}
+.chat-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:var(--surface)}
+.chat-f textarea{flex:1;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;resize:none;max-height:120px;min-height:44px}
+.chat-f textarea:focus{outline:none;border-color:var(--accent2)}
+.chat-f button{flex-shrink:0;width:46px;border-radius:12px;border:0;background:var(--accent2);color:#0f1117;font-size:18px;font-weight:900;cursor:pointer}
+.chat-f button:disabled{opacity:.4;cursor:default}
+.chat-n{font-size:11.5px;color:var(--muted);padding:0 14px 10px;line-height:1.4}
+@media(max-width:600px){.chat{right:12px;left:12px;width:auto;height:calc(100vh - 170px)}.cbtn .lbl{display:none}}
+@media print{.cbtn,.chat{display:none!important}}
+</style>
+<button class="cbtn" type="button" id="chatBtn" aria-expanded="false" aria-controls="chatBox"><span aria-hidden="true">💬</span><span class="lbl"><span class="es">Asistente IA</span><span class="en">AI assistant</span></span></button>
+<section class="chat" id="chatBox" role="dialog" aria-label="Asistente del taller / Workshop assistant">
+  <div class="chat-h"><span class="av" aria-hidden="true">🤖</span><div><b><span class="es">Asistente del taller</span><span class="en">Workshop assistant</span></b><small><span class="es">Pregúntame lo que no entiendas</span><span class="en">Ask me anything you don't understand</span></small></div>
+    <div class="x"><button type="button" id="chatReset" title="Nueva conversación / New chat" aria-label="Nueva conversación / New chat">↺</button><button type="button" id="chatClose" title="Cerrar / Close" aria-label="Cerrar / Close">✕</button></div></div>
+  <div class="chat-b" id="chatLog" aria-live="polite"></div>
+  <div class="chat-s" id="chatSug"></div>
+  <form class="chat-f" id="chatForm"><textarea id="chatIn" rows="1" maxlength="1500" data-ph-es="Escribe tu pregunta…" data-ph-en="Type your question…" aria-label="Pregunta / Question"></textarea><button type="submit" id="chatSend" aria-label="Enviar / Send">➤</button></form>
+  <div class="chat-n"><span class="es">La IA puede equivocarse: verifica lo importante. No compartas datos personales sensibles.</span><span class="en">AI can make mistakes: verify what matters. Don't share sensitive personal data.</span></div>
+</section>
+
+<style>
 .perso-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
 .pbtn{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:46px;background:linear-gradient(120deg,#ffd27a,#ff8a65);color:#1a1209}
 .pbtn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
@@ -2548,6 +2596,86 @@ body.pres .prompt-block pre{font-size:14px;max-height:44vh}
       if (tp && !ti2.value.trim()) { ti2.value = tp; autoTopic = tp; ti2.dispatchEvent(new Event('input')); }
     };
     setTimeout(apply, 0);
+  }
+
+
+  // ── Asistente de IA del taller ──
+  {
+    const $c = id => document.getElementById(id);
+    const box = $c('chatBox'), log = $c('chatLog'), inp = $c('chatIn'), sendB = $c('chatSend'), btn = $c('chatBtn');
+    const SITE = 'https://taller-vibe-coding-psi.vercel.app/';
+    let hist = [], busy = false;
+    const md = s => {
+      const lines = esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').split('\n');
+      let out = '', list = '';
+      const closeL = () => { if (list) { out += '</' + list + '>'; list = ''; } };
+      lines.forEach(l => {
+        const ol = l.match(/^\s*\d+[.)]\s+(.*)/), ul = l.match(/^\s*[-*•]\s+(.*)/);
+        if (ol) { if (list !== 'ol') { closeL(); out += '<ol>'; list = 'ol'; } out += '<li>' + ol[1] + '</li>'; }
+        else if (ul) { if (list !== 'ul') { closeL(); out += '<ul>'; list = 'ul'; } out += '<li>' + ul[1] + '</li>'; }
+        else { closeL(); if (l.trim()) out += '<p>' + l.replace(/^#+\s*/, '') + '</p>'; }
+      });
+      closeL(); return out;
+    };
+    const add = (role, html, cls) => {
+      const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'u' : 'a') + (cls ? ' ' + cls : '');
+      d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    };
+    const SUG = [
+      ['Explícame esta diapositiva paso a paso', 'Explain this slide step by step', 'slide'],
+      ['¿Qué es un prompt y cómo hago uno bueno?', 'What is a prompt and how do I write a good one?'],
+      ['¿Cómo publico mi app gratis, paso a paso?', 'How do I publish my app for free, step by step?'],
+      ['¿Qué diferencia hay entre una skill y un agente?', "What's the difference between a skill and an agent?"]
+    ];
+    const greet = () => {
+      log.innerHTML = '';
+      add('assistant', md(lang === 'en' ? "Hi! I'm the workshop assistant. If anything isn't clear, ask me and I'll explain it **step by step**. I can also explain the slide you're on." : '¡Hola! Soy el asistente del taller. Si algo no te queda claro, pregúntame y te lo explico **paso a paso**. También puedo explicarte la diapositiva que estás viendo.'));
+      $c('chatSug').innerHTML = SUG.map((s, i) => `<button type="button" data-i="${i}">${bil(s[0], s[1])}</button>`).join('');
+    };
+    const curSlide = () => {
+      const all = [...document.querySelectorAll('.deck > .slide')];
+      let s = document.querySelector('.deck > .slide.current');
+      if (!s) { const line = innerHeight * 0.35; s = all.filter(x => x.getBoundingClientRect().top <= line).pop() || all[0]; }
+      const clone = s.cloneNode(true);
+      clone.querySelectorAll(lang === 'en' ? '.es' : '.en').forEach(x => x.remove());
+      clone.querySelectorAll('style,script,svg,button').forEach(x => x.remove());
+      return clone.textContent.replace(/\s+/g, ' ').trim().slice(0, 1800);
+    };
+    const profile = () => {
+      const pc = document.querySelector('.pctx');
+      return pc ? pc.textContent.trim() : '';
+    };
+    const send = async (text, withSlide) => {
+      text = text.trim(); if (!text || busy) return;
+      busy = true; sendB.disabled = true; $c('chatSug').innerHTML = '';
+      add('user', esc(text));
+      hist.push({ role: 'user', content: text });
+      const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
+      try {
+        const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist, lang, slide: withSlide ? curSlide() : '', profile: profile() }) });
+        const data = await r.json().catch(() => ({}));
+        t.remove();
+        if (r.ok && data.reply) { hist.push({ role: 'assistant', content: data.reply }); add('assistant', md(data.reply)); }
+        else {
+          hist.pop();
+          const m = r.status === 429 ? bil('Hiciste muchas preguntas seguidas. Espera unos minutos y vuelve a intentarlo.', 'You asked a lot of questions in a row. Wait a few minutes and try again.') : bil('El asistente no está disponible en este momento. Intenta de nuevo más tarde.', "The assistant isn't available right now. Please try again later.");
+          add('assistant', m, 'err');
+        }
+      } catch (e) {
+        t.remove(); hist.pop();
+        add('assistant', bil('No pude conectarme. El asistente funciona en la versión web del taller: ', 'I could not connect. The assistant works on the web version of the workshop: ') + '<a href="' + SITE + '" target="_blank" rel="noopener">taller-vibe-coding-psi.vercel.app</a>', 'err');
+      }
+      busy = false; sendB.disabled = false; inp.focus();
+    };
+    const openC = on => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { if (!log.children.length) greet(); setTimeout(() => inp.focus(), 30); } };
+    btn.addEventListener('click', () => openC(!box.classList.contains('open')));
+    $c('chatClose').addEventListener('click', () => { openC(false); btn.focus(); });
+    $c('chatReset').addEventListener('click', () => { hist = []; greet(); });
+    $c('chatSug').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = SUG[+b.dataset.i]; send(s[lang === 'en' ? 1 : 0], s[2] === 'slide'); });
+    $c('chatForm').addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; inp.style.height = ''; send(v, /diapositiva|slide|esta parte|this part/i.test(v)); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $c('chatForm').requestSubmit(); } });
+    inp.addEventListener('input', () => { inp.style.height = 'auto'; inp.style.height = Math.min(120, inp.scrollHeight) + 'px'; });
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); openC(false); btn.focus(); } });
   }
 
   const slides = [...d.querySelectorAll('.deck > .slide')];
