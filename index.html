@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taller de Vibe Coding</title>
-<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable un gimnasio de más de 20 ejercicios, constructor de prompts, preguntas frecuentes, glosario y un código QR para seguirlo en el celular. Creado por Roberto Grandes, de JA Ecuador. Incluye un asistente de IA que explica paso a paso. Dura unas 5 horas y se puede personalizar según el perfil de cada persona. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
+<meta name="claude:search" content="Presentación interactiva bilingüe (español e inglés) para un taller práctico de vibe coding abierto a cualquier persona que quiera aprender a crear con IA, con fundamentos de IA, prompts, emprendimiento, proyectos, skills, conectores, agentes, IA responsable un gimnasio de más de 20 ejercicios, constructor de prompts, preguntas frecuentes, glosario y un código QR para seguirlo en el celular. Creado por Roberto Grandes, de JA Ecuador. Incluye un asistente de apoyo gratuito que explica paso a paso con el contenido del taller. Dura unas 5 horas y se puede personalizar según el perfil de cada persona. Se lee como página larga o se proyecta diapositiva por diapositiva, con encuestas a mano alzada, temporizadores, prompts para copiar, lápiz para anotar y un selector de idioma. Tema oscuro con un color por parte, al estilo de un deck de conferencia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -1820,18 +1820,22 @@ Deliver: the result and a table of what you did, what you couldn't do, and what 
 .chat-f textarea:focus{outline:none;border-color:var(--accent2)}
 .chat-f button{flex-shrink:0;width:46px;border-radius:12px;border:0;background:var(--accent2);color:#0f1117;font-size:18px;font-weight:900;cursor:pointer}
 .chat-f button:disabled{opacity:.4;cursor:default}
+.cjumps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.cjump{font-family:inherit;font-size:13px;font-weight:700;color:var(--accent2);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:6px 11px;cursor:pointer;text-align:left}
+.cjump:hover{border-color:var(--accent2)}
+.msg.a p.crel{margin-top:8px!important;font-size:13px!important;color:var(--muted)!important}
 .chat-n{font-size:11.5px;color:var(--muted);padding:0 14px 10px;line-height:1.4}
 @media(max-width:600px){.chat{right:12px;left:12px;width:auto;height:calc(100vh - 170px)}.cbtn .lbl{display:none}}
 @media print{.cbtn,.chat{display:none!important}}
 </style>
-<button class="cbtn" type="button" id="chatBtn" aria-expanded="false" aria-controls="chatBox"><span aria-hidden="true">💬</span><span class="lbl"><span class="es">Asistente IA</span><span class="en">AI assistant</span></span></button>
+<button class="cbtn" type="button" id="chatBtn" aria-expanded="false" aria-controls="chatBox"><span aria-hidden="true">💬</span><span class="lbl"><span class="es">Asistente</span><span class="en">Assistant</span></span></button>
 <section class="chat" id="chatBox" role="dialog" aria-label="Asistente del taller / Workshop assistant">
-  <div class="chat-h"><span class="av" aria-hidden="true">🤖</span><div><b><span class="es">Asistente del taller</span><span class="en">Workshop assistant</span></b><small><span class="es">Pregúntame lo que no entiendas</span><span class="en">Ask me anything you don't understand</span></small></div>
+  <div class="chat-h"><span class="av" aria-hidden="true">🤖</span><div><b><span class="es">Asistente del taller</span><span class="en">Workshop assistant</span></b><small><span class="es">Respuestas con el contenido del taller</span><span class="en">Answers from the workshop content</span></small></div>
     <div class="x"><button type="button" id="chatReset" title="Nueva conversación / New chat" aria-label="Nueva conversación / New chat">↺</button><button type="button" id="chatClose" title="Cerrar / Close" aria-label="Cerrar / Close">✕</button></div></div>
   <div class="chat-b" id="chatLog" aria-live="polite"></div>
   <div class="chat-s" id="chatSug"></div>
   <form class="chat-f" id="chatForm"><textarea id="chatIn" rows="1" maxlength="1500" data-ph-es="Escribe tu pregunta…" data-ph-en="Type your question…" aria-label="Pregunta / Question"></textarea><button type="submit" id="chatSend" aria-label="Enviar / Send">➤</button></form>
-  <div class="chat-n"><span class="es">La IA puede equivocarse: verifica lo importante. No compartas datos personales sensibles.</span><span class="en">AI can make mistakes: verify what matters. Don't share sensitive personal data.</span></div>
+  <div class="chat-n"><span class="es">Gratis y sin conexión a servicios externos: responde con la información del taller. ¿Una duda más compleja? Escribe a grandesr@jae.org.ec</span><span class="en">Free, with no external services: it answers using the workshop content. A more complex question? Email grandesr@jae.org.ec</span></div>
 </section>
 
 <style>
@@ -2599,80 +2603,151 @@ body.pres .prompt-block pre{font-size:14px;max-height:44vh}
   }
 
 
-  // ── Asistente de IA del taller ──
+  // ── Asistente de apoyo del taller (gratuito, sin IA externa: responde con el contenido del taller) ──
   {
     const $c = id => document.getElementById(id);
-    const box = $c('chatBox'), log = $c('chatLog'), inp = $c('chatIn'), sendB = $c('chatSend'), btn = $c('chatBtn');
-    const SITE = 'https://taller-vibe-coding-psi.vercel.app/';
-    let hist = [], busy = false;
-    const md = s => {
-      const lines = esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').split('\n');
-      let out = '', list = '';
-      const closeL = () => { if (list) { out += '</' + list + '>'; list = ''; } };
-      lines.forEach(l => {
-        const ol = l.match(/^\s*\d+[.)]\s+(.*)/), ul = l.match(/^\s*[-*•]\s+(.*)/);
-        if (ol) { if (list !== 'ol') { closeL(); out += '<ol>'; list = 'ol'; } out += '<li>' + ol[1] + '</li>'; }
-        else if (ul) { if (list !== 'ul') { closeL(); out += '<ul>'; list = 'ul'; } out += '<li>' + ul[1] + '</li>'; }
-        else { closeL(); if (l.trim()) out += '<p>' + l.replace(/^#+\s*/, '') + '</p>'; }
-      });
-      closeL(); return out;
-    };
-    const add = (role, html, cls) => {
-      const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'u' : 'a') + (cls ? ' ' + cls : '');
-      d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
-    };
-    const SUG = [
-      ['Explícame esta diapositiva paso a paso', 'Explain this slide step by step', 'slide'],
-      ['¿Qué es un prompt y cómo hago uno bueno?', 'What is a prompt and how do I write a good one?'],
-      ['¿Cómo publico mi app gratis, paso a paso?', 'How do I publish my app for free, step by step?'],
-      ['¿Qué diferencia hay entre una skill y un agente?', "What's the difference between a skill and an agent?"]
+    const box = $c('chatBox'), log = $c('chatLog'), inp = $c('chatIn'), btn = $c('chatBtn');
+    const fold = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const STOP = new Set('a al algo alguna como con cual cuales cuando de del donde el ella en es esa ese eso esta este esto hay la las le lo los me mi mis muy no o para pero por porque puedo puede que quiero se si sin sobre son su sus te tengo ti tu tus un una uno y ya yo hago hacer haces explica explicame explicar dime ayuda ayudame necesito saber entiendo entender paso pasos favor the an and are can do does for how i in is it me my of on or please should the this to what when where which who why with you your about explain tell help need understand step steps'.split(' '));
+    const toks = s => fold(s).split(/[^a-z0-9ñ]+/).filter(w => w.length > 2 && !STOP.has(w));
+
+    // Respuestas guiadas: [palabras clave, diapositiva, título ES/EN, pasos ES, pasos EN]
+    const K = [
+      [['vibe coding', 'vibe', 'programar', 'codigo', 'code', 'coding'], 'que-es', ['Qué es el vibe coding', 'What vibe coding is'], ['Le describes a la IA, con palabras normales, lo que quieres crear.', 'La IA genera la app (casi siempre un solo archivo HTML).', 'La pruebas y le dices qué cambiar: «no, más bien así».', 'Repites hasta que funcione. No necesitas leer el código, solo juzgar si sirve.'], ['You describe what you want to build to the AI in plain words.', 'The AI generates the app (usually a single HTML file).', 'You test it and say what to change: "no, more like this."', 'Repeat until it works. You don\'t need to read the code, just judge whether it works.']],
+      [['prompt', 'buen prompt', 'instrucciones', 'pedirle', 'preguntarle'], 'buen-prompt', ['Cómo escribir un buen prompt', 'How to write a good prompt'], ['**Rol:** dile desde qué experiencia responder («actúa como mentor…»).', '**Contexto:** para quién es y por qué.', '**Tarea:** qué quieres exactamente, con un verbo claro.', '**Formato:** tabla, lista, archivo HTML, extensión.', '**Ejemplos:** uno bueno y, si puedes, uno malo.', '**Límites:** qué evitar y «pregúntame si falta algo». Pruébalo en el Constructor de prompts.'], ['**Role:** say what expertise to answer from ("act as a mentor…").', '**Context:** who it\'s for and why.', '**Task:** exactly what you want, with a clear verb.', '**Format:** table, list, HTML file, length.', '**Examples:** a good one and, if you can, a bad one.', '**Limits:** what to avoid and "ask me if anything is missing." Try it in the Prompt builder.']],
+      [['pomodoro', 'primera app', 'crear app', 'crear una app', 'temporizador', 'timer', 'first app', 'build an app'], 'pomodoro', ['Crear tu primera app (Pomodoro)', 'Build your first app (Pomodoro)'], ['Abre Gemini, ChatGPT o Claude con una cuenta gratuita.', 'Activa la vista de app (Canvas en Gemini y ChatGPT, artifacts en Claude).', 'Copia y pega el prompt del Pomodoro.', 'Prueba la vista previa: ¿funciona?', 'Pide un cambio (por ejemplo, botones más grandes).', 'Pide «dame el archivo completo en un solo HTML» y descárgalo.'], ['Open Gemini, ChatGPT, or Claude with a free account.', 'Turn on the app view (Canvas in Gemini and ChatGPT, artifacts in Claude).', 'Copy and paste the Pomodoro prompt.', 'Test the preview: does it work?', 'Ask for one change (for example, bigger buttons).', 'Ask "give me the complete file as a single HTML" and download it.']],
+      [['descargar', 'guardar archivo', 'archivo html', 'download', 'save file', 'html file'], 'construir', ['Descargar tu archivo HTML', 'Download your HTML file'], ['Pide a la IA: «Dame el archivo completo en un solo HTML».', 'Usa el botón de descarga o de copiar de la vista de app.', 'Si copiaste el código, pégalo en el Bloc de notas y guárdalo como «mi-app.html».', 'Ábrelo con doble clic: se verá en tu navegador.'], ['Ask the AI: "Give me the complete file as a single HTML."', 'Use the download or copy button in the app view.', 'If you copied the code, paste it into a text editor and save it as "my-app.html".', 'Double-click to open it: it will show in your browser.']],
+      [['publicar', 'netlify', 'hosting', 'hospedar', 'enlace', 'link', 'compartir', 'subir', 'web', 'publish', 'share'], 'hospedar', ['Publicar tu app gratis', 'Publish your app for free'], ['Descarga tu archivo y renómbralo como «index.html».', 'Entra a app.netlify.com/drop.', 'Arrastra el archivo a la página.', 'En segundos tendrás un enlace público para compartir.', 'Para algo más permanente, usa GitHub Pages o Vercel (como este taller).'], ['Download your file and rename it to "index.html".', 'Go to app.netlify.com/drop.', 'Drag the file onto the page.', 'In seconds you\'ll get a public link to share.', 'For something more permanent, use GitHub Pages or Vercel (like this workshop).']],
+      [['vercel', 'github', 'repositorio', 'repository'], 'hospedar', ['Publicar con GitHub y Vercel', 'Publish with GitHub and Vercel'], ['Crea un repositorio vacío en GitHub.', 'Sube tu archivo «index.html» con «Add file → Upload files».', 'En vercel.com/new, importa el repositorio y pulsa «Deploy».', 'Cada vez que actualices el archivo en GitHub, Vercel publica la nueva versión sola.'], ['Create an empty repository on GitHub.', 'Upload your "index.html" with "Add file → Upload files".', 'At vercel.com/new, import the repository and click "Deploy".', 'Each time you update the file on GitHub, Vercel publishes the new version automatically.']],
+      [['moodle', 'canvas', 'classroom', 'iframe', 'lms', 'plataforma', 'insertar', 'embed'], 'lms', ['Usarlo en tu plataforma de cursos', 'Use it in your course platform'], ['Primero publícalo para tener un enlace.', '**Canvas:** sube el .html a Archivos e insértalo con un iframe.', '**Moodle:** crea un recurso «Archivo» con el .html y visualización incrustada.', '**Google Classroom:** comparte el enlace como material o incrústalo en Google Sites.', 'Pide a la IA el código iframe con tu enlace.'], ['First publish it to get a link.', '**Canvas:** upload the .html to Files and embed it with an iframe.', '**Moodle:** create a "File" resource with the .html set to embed.', '**Google Classroom:** share the link as material or embed it in Google Sites.', 'Ask the AI for the iframe code with your link.']],
+      [['no funciona', 'error', 'falla', 'bug', 'roto', 'no sirve', 'not working', 'broken', 'doesnt work'], 'ciclo', ['Si tu app no funciona', "If your app doesn't work"], ['Describe lo que ves: «el botón no hace nada».', 'Si aparece un mensaje de error, cópialo y pégalo en el chat.', 'Pide: «revisa y corrige, y dame el archivo completo».', 'Si la conversación se enreda, abre un chat nuevo, pega el último archivo y explica qué debe hacer.'], ['Describe what you see: "the button does nothing."', 'If an error message appears, copy and paste it into the chat.', 'Ask: "review and fix it, and give me the complete file."', 'If the conversation gets tangled, start a new chat, paste the latest file, and explain what it should do.']],
+      [['evaluacion', 'quiz', 'cuestionario', 'preguntas de repaso', 'examen'], 'sprint-eval', ['Crear una evaluación rápida', 'Build a quick check'], ['Empieza con una sola pregunta y sus opciones.', 'Pide retroalimentación que explique la respuesta.', 'Pide puntaje y botón para reintentar.', 'Pide que las preguntas queden en una sección «EDÍTAME» para cambiarlas fácil.'], ['Start with one question and its options.', 'Ask for feedback that explains the answer.', 'Ask for a score and a retry button.', 'Ask for the questions in an "EDIT ME" section so they\'re easy to change.']],
+      [['leccion', 'scroll', 'lesson'], 'sprint-leccion', ['Crear una lección con scroll', 'Build a scrolling lesson'], ['Usa la receta de seis líneas: tema, accesibilidad, estilo, partes, contenido y una sorpresa.', 'Pega o enlaza el contenido real para que no invente datos.', 'Revisa la lección y pide cambios.'], ['Use the six-line recipe: topic, accessibility, style, parts, content, and a surprise.', 'Paste or link the real content so it doesn\'t invent facts.', 'Review the lesson and ask for changes.']],
+      [['escenario', 'ramificado', 'decisiones', 'scenario', 'branching'], 'sprint-ramificado', ['Crear un escenario ramificado', 'Build a branching scenario'], ['Define para quién es y qué debe aprender.', 'Pide 3 decisiones con 3 opciones cada una.', 'Pide consecuencias realistas en vez de «¡Correcto!».', 'Pide una reflexión final que explique qué se evaluaba.'], ['Define who it\'s for and what they should learn.', 'Ask for 3 decisions with 3 options each.', 'Ask for realistic consequences instead of "Correct!".', 'Ask for a final debrief explaining what was being tested.']],
+      [['guia de estilo', 'estilo', 'marca', 'colores', 'style guide', 'brand'], 'guia-estilo', ['Crear tu guía de estilo', 'Create your style guide'], ['Copia el prompt de la guía de estilo y escribe tu marca o un enlace.', 'Pide el resultado como archivo descargable (.md o Word).', 'Adjunta la guía cada vez que pidas una app para que la siga.'], ['Copy the style-guide prompt and add your brand or a link.', 'Ask for the result as a downloadable file (.md or Word).', 'Attach the guide whenever you request an app so it follows it.']],
+      [['juego', 'minijuego', 'gamificar', 'trivia', 'game'], 'juego-vivo', ['Crear un minijuego', 'Build a mini-game'], ['Escribe tu tema en el campo «Tema del público».', 'Copia el prompt, que ya incluye tu tema.', 'Pégalo en tu chatbot y juega la versión que salga.', 'Pide un cambio: más dificultad, otro estilo o un temporizador.'], ['Type your topic in the "Topic from the room" field.', 'Copy the prompt, which now includes your topic.', 'Paste it into your chatbot and play the result.', 'Ask for a change: harder, another style, or a timer.']],
+      [['guardar datos', 'puntajes', 'base de datos', 'ranking', 'save data', 'database', 'scores'], 'tropiezo', ['Guardar datos en tu app', 'Saving data in your app'], ['Las apps de un solo archivo solo guardan datos en el navegador de cada persona.', 'Para puntajes compartidos necesitas un servidor o base de datos.', 'Si son datos de personas, revisa la ley de protección de datos de tu país.', 'Empieza sin guardar datos y agrégalo solo si es necesario.'], ['Single-file apps only save data in each person\'s browser.', 'For shared scores you need a server or database.', 'If it\'s people\'s data, check your country\'s data-protection law.', 'Start without saving data and add it only if needed.']],
+      [['emprender', 'emprendimiento', 'idea de negocio', 'negocio', 'validar', 'valido', 'validacion', 'idea', 'vender', 'lienzo', 'business', 'startup', 'validate', 'idea'], 'idea-plan', ['Validar tu idea de negocio', 'Validate your business idea'], ['Copia el prompt «Entrevista de validación» y escribe tu idea.', 'Responde las 6 preguntas una por una.', 'Revisa el lienzo de una página que arma la IA.', 'Prueba primero el supuesto más riesgoso con un experimento barato.'], ['Copy the "Validation interview" prompt and add your idea.', 'Answer the 6 questions one by one.', 'Review the one-page canvas the AI builds.', 'Test the riskiest assumption first with a cheap experiment.']],
+      [['landing', 'pagina de inicio', 'pagina web', 'sitio', 'website'], 'landing', ['Crear la página de tu emprendimiento', "Build your venture's page"], ['Llena el prompt: negocio, cliente ideal y lo que te hace distinto.', 'Elige un estilo de referencia.', 'Revisa que no invente testimonios ni cifras.', 'Publícala con Netlify Drop y comparte el enlace.'], ['Fill in the prompt: business, ideal customer, and what makes you different.', 'Pick a reference style.', 'Check that it doesn\'t invent testimonials or numbers.', 'Publish it with Netlify Drop and share the link.']],
+      [['precio', 'punto de equilibrio', 'costos', 'calculadora', 'cobrar', 'price', 'break even', 'calculator'], 'numeros', ['Calcular tu precio', 'Work out your price'], ['Usa el prompt de la calculadora y di qué vendes.', 'Ingresa costos por unidad, costos fijos y margen.', 'Pide que muestre cada fórmula en palabras.', 'Si no entiendes un número, no lo uses: pregunta cómo salió.'], ['Use the calculator prompt and say what you sell.', 'Enter unit costs, fixed costs, and margin.', 'Ask it to show each formula in words.', 'If you don\'t understand a number, don\'t use it: ask how it was calculated.']],
+      [['investigar', 'investigacion', 'fuentes', 'mercado', 'competencia', 'research', 'sources', 'market'], 'investigar', ['Investigar con IA y verificar', 'Research with AI and verify'], ['Pide una tabla con fuente, enlace y fecha de cada dato.', 'Abre las fuentes: ¿existen y dicen eso?', 'Busca los datos importantes en dos fuentes independientes.', 'Separa los datos de las opiniones de la IA.'], ['Ask for a table with a source, link, and date for each fact.', 'Open the sources: do they exist and say that?', 'Check important facts in two independent sources.', 'Separate facts from the AI\'s opinions.']],
+      [['pitch', 'presentar', 'jurado', 'inversionista'], 'pitch', ['Ensayar tu pitch', 'Rehearse your pitch'], ['Copia el prompt del jurado exigente.', 'Presenta tu idea en 60 segundos (mejor en modo voz).', 'Responde las 3 preguntas difíciles.', 'Usa la calificación y mejora tu primera frase.'], ['Copy the tough-judge prompt.', 'Pitch your idea in 60 seconds (voice mode works best).', 'Answer the 3 tough questions.', 'Use the scores and improve your opening line.']],
+      [['proyecto', 'gpt', 'gem', 'project', 'instrucciones fijas'], 'proyectos', ['Usar proyectos (GPTs, Gems)', 'Use projects (GPTs, Gems)'], ['Crea un proyecto en tu chatbot.', 'Pega instrucciones fijas: quién eres, para quién creas y tus reglas.', 'Sube tus documentos clave (guía de estilo, ejemplos).', 'Desde ahí, cada chat del proyecto ya conoce tu contexto.'], ['Create a project in your chatbot.', 'Paste standing instructions: who you are, who you build for, and your rules.', 'Upload your key documents (style guide, examples).', 'From then on, every chat in the project knows your context.']],
+      [['skill', 'skills', 'skill.md'], 'skills', ['Qué es una skill y cómo crear una', 'What a skill is and how to create one'], ['Una skill es una carpeta con un archivo SKILL.md: nombre, cuándo usarla y pasos.', 'Úsala para algo que haces siempre igual.', 'Pide a la IA que te entreviste para armarla (hay un prompt listo).', 'Pruébala en un chat nuevo y ajusta la descripción si no se activa.'], ['A skill is a folder with a SKILL.md file: name, when to use it, and steps.', 'Use one for something you always do the same way.', 'Ask the AI to interview you to build it (there\'s a ready prompt).', 'Test it in a new chat and adjust the description if it doesn\'t trigger.']],
+      [['conector', 'conectores', 'mcp', 'drive', 'correo', 'connector', 'email'], 'conectores', ['Qué son los conectores', 'What connectors are'], ['Un conector deja que la IA lea o use tus herramientas: Drive, correo, calendario.', 'Muchos usan MCP, un estándar abierto.', 'Conecta solo lo necesario: la IA puede ver lo que conectas.', 'Ejemplo: «resume los correos de esta semana sobre el proyecto».'], ['A connector lets the AI read or use your tools: Drive, email, calendar.', 'Many use MCP, an open standard.', 'Connect only what\'s needed: the AI can see what you connect.', 'Example: "summarize this week\'s emails about the project."']],
+      [['agente', 'agentes', 'agent', 'delegar', 'automatico'], 'agentes', ['Qué es un agente', 'What an agent is'], ['Un agente recibe un objetivo, hace un plan y ejecuta varios pasos.', 'Dale: objetivo, material, cómo hacerlo, límites y qué entregar.', 'Pídele que no envíe, publique ni borre nada sin tu aprobación.', 'Empieza con una tarea pequeña y revisa el resultado.'], ['An agent takes a goal, makes a plan, and carries out several steps.', 'Give it: goal, material, how to do it, limits, and what to deliver.', 'Tell it not to send, publish, or delete anything without your approval.', 'Start with a small task and review the result.']],
+      [['programada', 'automatizar', 'automatizacion', 'cada lunes', 'horario', 'scheduled', 'automate'], 'automatiza', ['Tareas programadas', 'Scheduled tasks'], ['Elige algo que se repite (un resumen semanal, noticias diarias).', 'Escribe la tarea con día y hora.', 'Indica qué no debe hacer (por ejemplo, no enviar correos por ti).', 'Revisa los primeros resultados y ajústala.'], ['Pick something that repeats (a weekly summary, daily news).', 'Write the task with a day and time.', 'Say what it must not do (for example, not send emails for you).', 'Review the first results and adjust it.']],
+      [['escalon', 'que herramienta', 'cual uso', 'which tool'], 'que-necesito', ['Qué herramienta necesito', 'Which tool I need'], ['Ve a la diapositiva «¿Qué escalón necesito?».', 'Piensa en una tarea real tuya.', 'Responde las 5 preguntas de sí o no.', 'La recomendación aparece al instante.'], ['Go to the "Which step do I need?" slide.', 'Think of a real task of yours.', 'Answer the 5 yes/no questions.', 'The recommendation appears instantly.']],
+      [['alucinacion', 'inventa', 'equivoca', 'verificar', 'verdad', 'hallucination', 'wrong', 'verify'], 'verificar', ['Verificar lo que dice la IA', 'Verify what AI says'], ['Recuerda: la IA predice palabras, no consulta una base de datos.', 'Usa el prompt de verificación para que liste sus afirmaciones dudosas.', 'Abre las fuentes y contrasta con otra fuente confiable.', 'Si no puedes verificar un dato, no lo uses.'], ['Remember: AI predicts words; it doesn\'t check a database.', 'Use the verification prompt so it lists its doubtful claims.', 'Open the sources and cross-check with another reliable source.', 'If you can\'t verify a fact, don\'t use it.']],
+      [['etica', 'etico', 'plagio', 'copiar', 'trampa', 'citar', 'ethics', 'plagiarism', 'cheat', 'cite'], 'etica', ['Usar la IA con ética', 'Use AI ethically'], ['Piensa primero: intenta antes de preguntar.', 'Verifica y contrasta lo que te dice.', 'Hazlo tuyo: reescribe con tus palabras y agrega tus ideas.', 'Cita las fuentes y declara cómo usaste la IA.', 'Pregúntate: ¿podría explicarlo y defenderlo?'], ['Think first: try before you ask.', 'Verify and cross-check what it tells you.', 'Make it yours: rewrite in your words and add your ideas.', 'Cite sources and disclose how you used AI.', 'Ask yourself: could I explain and defend it?']],
+      [['privacidad', 'datos personales', 'seguro', 'cedula', 'privacy', 'personal data', 'safe'], 'principios', ['Cuidar la privacidad', 'Protect privacy'], ['No pegues datos sensibles: cédulas, cuentas, notas o salud.', 'Tampoco datos de otras personas sin su permiso.', 'Revisa la configuración de privacidad de cada servicio.', 'Si necesitas usar datos reales, anonimízalos primero.'], ['Don\'t paste sensitive data: ID numbers, accounts, grades, or health.', 'Nor other people\'s data without permission.', 'Check each service\'s privacy settings.', 'If you need real data, anonymize it first.']],
+      [['deepfake', 'audio falso', 'video falso', 'estafa', 'scam', 'fake'], 'deepfakes', ['Protegerte de los deepfakes', 'Protect yourself from deepfakes'], ['Desconfía de mensajes urgentes que piden dinero o datos.', 'Verifica por otro canal: llama al número que ya conoces.', 'Acuerden una palabra clave en familia.', 'Nunca uses la cara o la voz de alguien sin su permiso.'], ['Be wary of urgent messages asking for money or data.', 'Verify through another channel: call the number you already know.', 'Agree on a family code word.', 'Never use someone\'s face or voice without permission.']],
+      [['personalizar', 'personalizacion', 'mi perfil', 'personalize', 'generico'], 'portada', ['Personalizar el taller', 'Personalize the workshop'], ['Pulsa «✨ Personalizar» arriba a la derecha.', 'Elige quién eres y completa lo que quieras: industria, materias, proyectos…', 'Pulsa «Personalizar mi taller».', 'Para volver al taller genérico, usa «↺ Taller genérico».'], ['Click "✨ Personalize" at the top right.', 'Pick who you are and fill in what you like: industry, subjects, projects…', 'Click "Personalize my workshop".', 'To go back to the general workshop, use "↺ General workshop".']],
+      [['gimnasio', 'ejercicios', 'practicar', 'practica', 'gym', 'exercises', 'practice'], 'banco', ['Practicar en el gimnasio', 'Practice in the gym'], ['Ve a la Parte 9, «Elige tu entrenamiento».', 'Filtra por nivel y tema.', 'Abre un ejercicio, copia el prompt y adáptalo.', 'Marca «✓ Hecho» para ver tu progreso.'], ['Go to Part 9, "Choose your workout".', 'Filter by level and topic.', 'Open an exercise, copy the prompt, and adapt it.', 'Mark "✓ Done" to track your progress.']],
+      [['reto final', 'reto', 'parejas', 'final challenge'], 'reto-final', ['El reto final', 'The final challenge'], ['En parejas, elijan un problema real.', 'Valídenlo con la entrevista de la Parte 6 (5 min).', 'Construyan una herramienta, juego o página (10 min).', 'Publíquenla con Netlify Drop.', 'Preséntenla en 60 segundos.'], ['In pairs, pick a real problem.', 'Validate it with the Part 6 interview (5 min).', 'Build a tool, game, or page (10 min).', 'Publish it with Netlify Drop.', 'Present it in 60 seconds.']]
     ];
+    const KI = K.map(k => ({ k, kw: k[0].map(fold) }));
+    const slides = [...document.querySelectorAll('.deck > .slide')];
+    const visText = el => { const c = el.cloneNode(true); c.querySelectorAll((lang === 'en' ? '.es' : '.en') + ',style,script,svg').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+    const titleOf = s => { const h = s.querySelector('h2:not(.' + (lang === 'en' ? 'es' : 'en') + '),h1:not(.' + (lang === 'en' ? 'es' : 'en') + ')'); return h ? visText(h) : ''; };
+    const jumpBtn = (id, label) => `<button type="button" class="cjump" data-go="${esc(id)}">${esc(label)} →</button>`;
+    const stepsHtml = arr => '<ol>' + arr.map(x => '<li>' + esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') + '</li>').join('') + '</ol>';
+    const rel = (q, skip) => {
+      const qt = toks(q); if (!qt.length) return [];
+      return slides.map(s => {
+        const t = fold(titleOf(s)), body = fold(visText(s));
+        let sc = 0; qt.forEach(w => { if (t.includes(w)) sc += 3; else if (body.includes(w)) sc += 1; });
+        return { s, sc };
+      }).filter(x => x.sc > 1 && x.s.id !== skip).sort((a, b) => b.sc - a.sc).slice(0, 3);
+    };
+    const relHtml = (q, skip) => {
+      const r = rel(q, skip); if (!r.length) return '';
+      return '<p class="crel">' + bil('También puede ayudarte:', 'This may also help:') + '</p><div class="cjumps">' + r.map(x => jumpBtn(x.s.id, titleOf(x.s))).join('') + '</div>';
+    };
+    const explainSlide = () => {
+      let s = document.querySelector('.deck > .slide.current');
+      if (!s) { const line = innerHeight * 0.35; s = slides.filter(x => x.getBoundingClientRect().top <= line).pop() || slides[0]; }
+      const L2 = lang === 'en' ? 1 : 0, hide = lang === 'en' ? '.es' : '.en';
+      const title = titleOf(s) || visText(s.querySelector('.slide-num') || s).slice(0, 80);
+      const intro = [...s.querySelectorAll('p.rd, p.lead, .hero-sub')].filter(p => !p.matches(hide)).map(visText).filter(Boolean)[0] || '';
+      const pts = [...s.querySelectorAll('li, .r4 b, .c4 b, .e6 b, .an b, .j b, .gate b, .host b, .rung b, .art b')].filter(x => !x.closest(hide) && !x.matches(hide) && !x.closest('.chat')).map(visText).filter(t => t && t.length < 160);
+      const uniq = [...new Set(pts)].slice(0, 7);
+      const todo = [];
+      if (s.querySelector('.prompt-block')) todo.push(['Copia el prompt con el botón «Copiar», pégalo en tu chatbot y cambia los espacios en amarillo por tus datos.', 'Copy the prompt with the "Copy" button, paste it into your chatbot, and replace the yellow blanks with your details.']);
+      if (s.querySelector('.timer')) todo.push(['Pulsa «Iniciar» en el temporizador y trabaja hasta que termine.', 'Press "Start" on the timer and work until it ends.']);
+      if (s.querySelector('.poll')) todo.push(['Es una encuesta: levanta la mano y el facilitador hace clic en la opción.', "It's a poll: raise your hand and the facilitator clicks the option."]);
+      if (s.querySelector('.quiz')) todo.push(['Es un juego: elige una respuesta y lee la explicación.', "It's a game: pick an answer and read the explanation."]);
+      if (s.querySelector('#builder')) todo.push(['Llena las seis piezas y mira cómo se arma tu prompt.', 'Fill in the six pieces and watch your prompt come together.']);
+      let h = '<p><b>' + esc(title) + '</b></p>';
+      if (intro) h += '<p>' + esc(intro) + '</p>';
+      if (uniq.length) h += '<p>' + bil('Ideas clave, paso a paso:', 'Key ideas, step by step:') + '</p>' + stepsHtml(uniq);
+      if (todo.length) h += '<p><b>' + bil('Qué hacer aquí:', 'What to do here:') + '</b> ' + todo.map(t => esc(t[L2])).join(' ') + '</p>';
+      const k = K.find(x => x[1] === s.id);
+      if (k) h += '<p class="crel">' + bil('Guía relacionada:', 'Related guide:') + '</p><div class="cjumps"><button type="button" class="cjump" data-k="' + K.indexOf(k) + '">' + esc(k[2][L2]) + ' →</button></div>';
+      return h;
+    };
+    const answer = q => {
+      const L2 = lang === 'en' ? 1 : 0, fq = fold(q), qt = toks(q);
+      if (/(diapositiva|slide|esta parte|this part|aqui|here|esta pantalla|this screen)/.test(fq)) return explainSlide();
+      // 1) guías paso a paso
+      let best = null, bs = 0;
+      KI.forEach(({ k, kw }) => {
+        let sc = 0;
+        kw.forEach(w => { if (w.includes(' ')) { if (fq.includes(w)) sc += 3; } else if (qt.includes(w)) sc += 2; else if (w.length >= 5 && qt.some(t => t.startsWith(w.slice(0, 5)))) sc += 1; });
+        if (sc > bs) { bs = sc; best = k; }
+      });
+      // 2) glosario
+      const terms = [...document.querySelectorAll('#glosList .term')];
+      let term = null;
+      terms.forEach(t => { const name = fold(visText(t.querySelector('b'))).replace(/\(.*?\)/g, '').trim(); if (name && (fq.includes(name) || name.split(' ').some(w => w.length > 4 && qt.includes(w)))) { if (!term || name.length > term.n.length) term = { t, n: name }; } });
+      const wantsDef = /(que es|que son|que significa|definicion|what is|what are|meaning|define)/.test(fq);
+      if (term && (wantsDef || bs < 2)) {
+        const t = term.t, ex = t.querySelector('.tex');
+        let h = '<p><b>' + esc(visText(t.querySelector('b'))) + '</b></p><p>' + esc(visText(t.querySelector('p'))) + '</p>';
+        if (ex) h += '<p><i>' + esc(visText(ex)) + '</i></p>';
+        if (best && bs >= 2) h += '<p class="crel">' + bil('¿Quieres el paso a paso?', 'Want the step by step?') + '</p><div class="cjumps"><button type="button" class="cjump" data-k="' + K.indexOf(best) + '">' + esc(best[2][L2]) + ' →</button></div>';
+        return h + relHtml(q);
+      }
+      if (best && bs >= 2) {
+        return '<p><b>' + esc(best[2][L2]) + '</b></p>' + stepsHtml(best[3 + L2]) + '<div class="cjumps">' + jumpBtn(best[1], L2 ? 'See it in the workshop' : 'Ver en el taller') + '</div>' + relHtml(q, best[1]);
+      }
+      // 3) preguntas frecuentes
+      let fbest = null, fs = 0;
+      document.querySelectorAll('#faqList details').forEach(d => {
+        const qq = toks(visText(d.querySelector('summary'))); let sc = 0;
+        qt.forEach(w => { if (qq.includes(w)) sc += 2; else if (w.length >= 5 && qq.some(x => x.startsWith(w.slice(0, 5)))) sc += 1; });
+        if (sc > fs) { fs = sc; fbest = d; }
+      });
+      if (fbest && fs >= 2) {
+        const s2 = fbest.querySelector('summary').cloneNode(true); s2.querySelectorAll('.faq-cat').forEach(x => x.remove());
+        return '<p><b>' + esc(visText(s2)) + '</b></p><p>' + esc(visText(fbest.querySelector('.ans'))) + '</p>' + relHtml(q);
+      }
+      // 4) diapositivas relacionadas o ayuda
+      const r = rel(q);
+      if (r.length) return '<p>' + bil('No tengo una guía exacta para eso, pero estas partes del taller hablan del tema:', "I don't have an exact guide for that, but these parts of the workshop cover it:") + '</p><div class="cjumps">' + r.map(x => jumpBtn(x.s.id, titleOf(x.s))).join('') + '</div>';
+      return '<p>' + bil('No encontré eso en el taller. Prueba con otras palabras (por ejemplo «publicar», «prompt», «agente»), busca en el glosario o en las preguntas frecuentes, o escribe a Roberto: ', "I couldn't find that in the workshop. Try other words (for example \"publish\", \"prompt\", \"agent\"), check the glossary or FAQ, or email Roberto: ") + '<a href="mailto:grandesr@jae.org.ec">grandesr@jae.org.ec</a></p>';
+    };
+    const add = (role, html) => { const d = document.createElement('div'); d.className = 'msg ' + (role === 'user' ? 'u' : 'a'); d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+    const SUG = [['Explícame esta diapositiva', 'Explain this slide'], ['¿Cómo escribo un buen prompt?', 'How do I write a good prompt?'], ['¿Cómo publico mi app gratis?', 'How do I publish my app for free?'], ['¿Qué es un agente?', 'What is an agent?'], ['Mi app no funciona', "My app doesn't work"]];
     const greet = () => {
       log.innerHTML = '';
-      add('assistant', md(lang === 'en' ? "Hi! I'm the workshop assistant. If anything isn't clear, ask me and I'll explain it **step by step**. I can also explain the slide you're on." : '¡Hola! Soy el asistente del taller. Si algo no te queda claro, pregúntame y te lo explico **paso a paso**. También puedo explicarte la diapositiva que estás viendo.'));
+      add('assistant', '<p>' + bil('¡Hola! Soy el asistente del taller. Respondo con la información del propio taller y te explico paso a paso. También puedo explicarte la diapositiva que estás viendo.', "Hi! I'm the workshop assistant. I answer using the workshop's own content and explain things step by step. I can also explain the slide you're on.") + '</p>');
       $c('chatSug').innerHTML = SUG.map((s, i) => `<button type="button" data-i="${i}">${bil(s[0], s[1])}</button>`).join('');
     };
-    const curSlide = () => {
-      const all = [...document.querySelectorAll('.deck > .slide')];
-      let s = document.querySelector('.deck > .slide.current');
-      if (!s) { const line = innerHeight * 0.35; s = all.filter(x => x.getBoundingClientRect().top <= line).pop() || all[0]; }
-      const clone = s.cloneNode(true);
-      clone.querySelectorAll(lang === 'en' ? '.es' : '.en').forEach(x => x.remove());
-      clone.querySelectorAll('style,script,svg,button').forEach(x => x.remove());
-      return clone.textContent.replace(/\s+/g, ' ').trim().slice(0, 1800);
-    };
-    const profile = () => {
-      const pc = document.querySelector('.pctx');
-      return pc ? pc.textContent.trim() : '';
-    };
-    const send = async (text, withSlide) => {
-      text = text.trim(); if (!text || busy) return;
-      busy = true; sendB.disabled = true; $c('chatSug').innerHTML = '';
-      add('user', esc(text));
-      hist.push({ role: 'user', content: text });
-      const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); log.scrollTop = log.scrollHeight;
-      try {
-        const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist, lang, slide: withSlide ? curSlide() : '', profile: profile() }) });
-        const data = await r.json().catch(() => ({}));
-        t.remove();
-        if (r.ok && data.reply) { hist.push({ role: 'assistant', content: data.reply }); add('assistant', md(data.reply)); }
-        else {
-          hist.pop();
-          const m = r.status === 429 ? bil('Hiciste muchas preguntas seguidas. Espera unos minutos y vuelve a intentarlo.', 'You asked a lot of questions in a row. Wait a few minutes and try again.') : bil('El asistente no está disponible en este momento. Intenta de nuevo más tarde.', "The assistant isn't available right now. Please try again later.");
-          add('assistant', m, 'err');
-        }
-      } catch (e) {
-        t.remove(); hist.pop();
-        add('assistant', bil('No pude conectarme. El asistente funciona en la versión web del taller: ', 'I could not connect. The assistant works on the web version of the workshop: ') + '<a href="' + SITE + '" target="_blank" rel="noopener">taller-vibe-coding-psi.vercel.app</a>', 'err');
-      }
-      busy = false; sendB.disabled = false; inp.focus();
-    };
+    const ask = q => { q = q.trim(); if (!q) return; $c('chatSug').innerHTML = ''; add('user', esc(q)); const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; log.appendChild(t); log.scrollTop = log.scrollHeight; setTimeout(() => { t.remove(); add('assistant', answer(q)); }, 350); };
+    log.addEventListener('click', e => {
+      const b = e.target.closest('.cjump'); if (!b) return;
+      if (b.dataset.k) { const k = K[+b.dataset.k], L2 = lang === 'en' ? 1 : 0; add('user', esc(k[2][L2])); add('assistant', '<p><b>' + esc(k[2][L2]) + '</b></p>' + stepsHtml(k[3 + L2]) + '<div class="cjumps">' + jumpBtn(k[1], L2 ? 'See it in the workshop' : 'Ver en el taller') + '</div>'); return; }
+      const j = slides.findIndex(s => s.id === b.dataset.go); if (j < 0) return;
+      if (innerWidth < 700) openC(false);
+      go(j);
+    });
     const openC = on => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { if (!log.children.length) greet(); setTimeout(() => inp.focus(), 30); } };
     btn.addEventListener('click', () => openC(!box.classList.contains('open')));
     $c('chatClose').addEventListener('click', () => { openC(false); btn.focus(); });
-    $c('chatReset').addEventListener('click', () => { hist = []; greet(); });
-    $c('chatSug').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = SUG[+b.dataset.i]; send(s[lang === 'en' ? 1 : 0], s[2] === 'slide'); });
-    $c('chatForm').addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; inp.style.height = ''; send(v, /diapositiva|slide|esta parte|this part/i.test(v)); });
+    $c('chatReset').addEventListener('click', greet);
+    $c('chatSug').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ask(SUG[+b.dataset.i][lang === 'en' ? 1 : 0]); });
+    $c('chatForm').addEventListener('submit', e => { e.preventDefault(); const v = inp.value; inp.value = ''; inp.style.height = ''; ask(v); });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $c('chatForm').requestSubmit(); } });
     inp.addEventListener('input', () => { inp.style.height = 'auto'; inp.style.height = Math.min(120, inp.scrollHeight) + 'px'; });
     box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); openC(false); btn.focus(); } });
